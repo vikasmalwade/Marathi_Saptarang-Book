@@ -1,0 +1,3152 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>सप्तरंग · Swarup's Marathi</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   DESIGN SYSTEM — Duolingo-inspired warm
+   ═══════════════════════════════════════ */
+:root {
+  --brand:       #58CC02;
+  --brand-dark:  #46A302;
+  --brand-light: #D7FFB8;
+  --saffron:     #FF9600;
+  --saffron-dk:  #E08600;
+  --red:         #FF4B4B;
+  --red-dk:      #EA2B2B;
+  --blue:        #1CB0F6;
+  --blue-dk:     #0B92CC;
+  --purple:      #CE82FF;
+  --purple-dk:   #A560E8;
+  --yellow:      #FFD900;
+  --yellow-dk:   #E6C300;
+  --navy:        #1C274C;
+  --bg:          #F7F7F7;
+  --surface:     #FFFFFF;
+  --surface2:    #F0F0F0;
+  --border:      #E5E5E5;
+  --text:        #1C274C;
+  --text-2:      #777777;
+  --text-3:      #AFAFAF;
+  --radius-sm:   8px;
+  --radius:      16px;
+  --radius-lg:   24px;
+  --radius-xl:   32px;
+  --shadow-sm:   0 2px 8px rgba(0,0,0,.08);
+  --shadow:      0 4px 20px rgba(0,0,0,.10);
+  --shadow-lg:   0 8px 40px rgba(0,0,0,.14);
+  --font-display:'Baloo 2', sans-serif;
+  --font-body:   'Noto Sans Devanagari', 'Baloo 2', sans-serif;
+}
+
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Loader ── */
+#loader {
+  position:fixed; inset:0; z-index:9999;
+  background: linear-gradient(160deg, #58CC02 0%, #1CB0F6 50%, #CE82FF 100%);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  transition: opacity .6s ease, transform .6s ease;
+}
+#loader.fade-out { opacity:0; pointer-events:none; }
+.loader-logo {
+  width:100px; height:100px;
+  background:#fff;
+  border-radius:28px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:3rem;
+  box-shadow: 0 12px 40px rgba(0,0,0,.2);
+  animation: logoBounce 1.4s ease-in-out infinite;
+  margin-bottom:24px;
+}
+@keyframes logoBounce {
+  0%,100%{ transform:translateY(0) scale(1); }
+  40%    { transform:translateY(-18px) scale(1.05); }
+  60%    { transform:translateY(-10px) scale(1.02); }
+}
+.loader-title {
+  font-family: var(--font-display);
+  font-size:2.4rem; font-weight:800;
+  color:#fff; letter-spacing:-1px;
+  text-shadow: 0 3px 16px rgba(0,0,0,.2);
+}
+.loader-sub {
+  color:rgba(255,255,255,.85); font-size:.95rem;
+  margin-top:6px; font-family:var(--font-body);
+}
+.loader-dots {
+  display:flex; gap:8px; margin-top:28px;
+}
+.loader-dots span {
+  width:11px; height:11px; border-radius:50%;
+  background:rgba(255,255,255,.7);
+  animation: dot .9s ease-in-out infinite;
+}
+.loader-dots span:nth-child(2){ animation-delay:.15s; }
+.loader-dots span:nth-child(3){ animation-delay:.3s; }
+@keyframes dot{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1);opacity:1}}
+
+/* ── App Shell ── */
+#app { display:none; min-height:100dvh; }
+
+/* ── TOP BAR ── */
+.topbar {
+  position: sticky; top:0; z-index:200;
+  background: var(--surface);
+  border-bottom: 2.5px solid var(--border);
+  padding: 0 16px;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 12px;
+}
+.topbar-logo {
+  display:flex; align-items:center; gap:8px;
+  text-decoration:none;
+}
+.topbar-logo .tl-icon {
+  width:36px; height:36px; border-radius:10px;
+  background:linear-gradient(135deg,#58CC02,#1CB0F6);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem; flex-shrink:0;
+}
+.topbar-logo .tl-name {
+  font-family:var(--font-display);
+  font-weight:800; font-size:1.25rem;
+  color:var(--text); letter-spacing:-0.5px;
+}
+.topbar-stats {
+  display:flex; gap:6px; align-items:center;
+}
+.tstat {
+  display:flex; align-items:center; gap:5px;
+  background:var(--surface2);
+  border-radius:20px; padding:5px 12px;
+  font-weight:800; font-size:.88rem;
+  color:var(--text); cursor:default;
+  border: 2px solid var(--border);
+  transition: transform .15s;
+}
+.tstat:hover { transform:scale(1.05); }
+.tstat .ts-icon { font-size:1rem; }
+.tstat.streak { background:#FFF3E0; border-color:#FFB74D; color:#E65100; }
+.tstat.gems   { background:#E8F5E9; border-color:#81C784; color:#2E7D32; }
+.tstat.hearts { background:#FCE4EC; border-color:#F48FB1; color:#C62828; }
+
+/* ── XP Progress Bar ── */
+.xp-bar-wrap {
+  background:var(--surface);
+  border-bottom:2px solid var(--border);
+  padding:0 16px 10px;
+}
+.xp-bar-label {
+  display:flex; justify-content:space-between;
+  font-size:.72rem; font-weight:700;
+  color:var(--text-2); margin-bottom:5px;
+  font-family:var(--font-display);
+}
+.xp-bar-track {
+  height:8px; background:var(--surface2);
+  border-radius:99px; overflow:hidden;
+  border:2px solid var(--border);
+}
+.xp-bar-fill {
+  height:100%; border-radius:99px;
+  background:linear-gradient(90deg,var(--brand),#78E000);
+  transition:width .6s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* ── Bottom Nav ── */
+.bottom-nav {
+  position:fixed; bottom:0; left:0; right:0; z-index:200;
+  background:var(--surface);
+  border-top:2.5px solid var(--border);
+  display:flex; height:68px;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.bnav-item {
+  flex:1; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  gap:3px; border:none; background:none;
+  cursor:pointer; transition:all .2s;
+  padding:8px 4px;
+  position:relative;
+  font-family:var(--font-display);
+}
+.bnav-item .bni { font-size:1.5rem; transition:transform .2s; }
+.bnav-item .bnl { font-size:.62rem; font-weight:700; color:var(--text-3); transition:color .2s; }
+.bnav-item.active .bni { transform:scale(1.15); }
+.bnav-item.active .bnl { color:var(--brand-dark); }
+.bnav-item.active::before {
+  content:''; position:absolute; top:6px;
+  width:36px; height:36px; border-radius:12px;
+  background:var(--brand-light);
+  z-index:-1;
+}
+.bnav-item:hover:not(.active) .bni { transform:scale(1.1); }
+
+/* ── Main Content ── */
+main {
+  padding: 16px 16px 88px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ── Panels ── */
+.panel { display:none; }
+.panel.active {
+  display:block;
+  animation: panelIn .3s cubic-bezier(.34,1.2,.64,1);
+}
+@keyframes panelIn{
+  from{ opacity:0; transform:translateY(12px); }
+  to  { opacity:1; transform:translateY(0); }
+}
+
+/* ── Streak Banner ── */
+.streak-banner {
+  background:linear-gradient(135deg,#FF9600,#FF6B00);
+  border-radius:var(--radius-lg);
+  padding:18px 20px;
+  display:flex; align-items:center; gap:16px;
+  margin-bottom:20px;
+  box-shadow:0 6px 24px rgba(255,150,0,.35);
+  position:relative; overflow:hidden;
+}
+.streak-banner::after {
+  content:'🔥';
+  position:absolute; right:16px; top:50%;
+  transform:translateY(-50%);
+  font-size:4rem; opacity:.15;
+}
+.sb-left .sb-num {
+  font-family:var(--font-display);
+  font-size:2.4rem; font-weight:800; color:#fff; line-height:1;
+}
+.sb-left .sb-label {
+  font-size:.8rem; color:rgba(255,255,255,.85);
+  margin-top:2px; font-weight:600;
+}
+.sb-msg {
+  font-family:var(--font-body);
+  color:rgba(255,255,255,.95);
+  font-size:.92rem; font-weight:600; line-height:1.4;
+}
+
+/* ── Section Title ── */
+.sec-title {
+  font-family:var(--font-display);
+  font-size:1rem; font-weight:800;
+  color:var(--text); margin-bottom:12px;
+  display:flex; align-items:center; gap:8px;
+  text-transform:uppercase; letter-spacing:.5px;
+}
+
+/* ── Quick Stats Row ── */
+.qs-row {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:10px; margin-bottom:20px;
+}
+.qs-card {
+  background:var(--surface);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius);
+  padding:14px 10px;
+  text-align:center;
+  transition:transform .2s, box-shadow .2s;
+  cursor:default;
+}
+.qs-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+.qs-card .qsc-icon { font-size:1.6rem; margin-bottom:4px; }
+.qs-card .qsc-num {
+  font-family:var(--font-display);
+  font-size:1.5rem; font-weight:800; color:var(--text);
+}
+.qs-card .qsc-lbl { font-size:.68rem; color:var(--text-2); font-weight:700; margin-top:2px; }
+
+/* ── Quick Action Buttons ── */
+.qa-row {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:10px; margin-bottom:20px;
+}
+.qa-card {
+  border:none; border-radius:var(--radius);
+  padding:16px 14px;
+  display:flex; align-items:center; gap:12px;
+  cursor:pointer;
+  transition:transform .18s, box-shadow .18s;
+  box-shadow:var(--shadow-sm);
+  text-align:left;
+}
+.qa-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+.qa-card:active { transform:scale(.97); }
+.qa-card .qac-icon { font-size:1.8rem; flex-shrink:0; }
+.qa-card .qac-label {
+  font-family:var(--font-body);
+  font-weight:700; font-size:.85rem; color:#fff;
+  line-height:1.3;
+}
+.qa-card .qac-sub { font-size:.72rem; color:rgba(255,255,255,.8); margin-top:2px; }
+
+/* ── Chapter Path (Duolingo-style) ── */
+.ch-path {
+  display:flex; flex-direction:column;
+  align-items:center; gap:0;
+}
+.path-section {
+  width:100%;
+  background:var(--surface);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius-lg);
+  margin-bottom:12px;
+  overflow:hidden;
+}
+.path-section-hdr {
+  padding:12px 16px 10px;
+  background:linear-gradient(135deg,var(--bg),var(--surface2));
+  border-bottom:2px solid var(--border);
+  display:flex; align-items:center; gap:10px;
+}
+.psh-badge {
+  width:38px; height:38px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem; flex-shrink:0;
+}
+.psh-info .psh-type {
+  font-size:.68rem; font-weight:800; color:var(--text-2);
+  text-transform:uppercase; letter-spacing:.5px;
+}
+.psh-info .psh-title {
+  font-family:var(--font-body);
+  font-weight:700; font-size:.9rem; color:var(--text);
+  line-height:1.2; margin-top:2px;
+}
+.path-section-body {
+  padding:14px 16px;
+}
+
+/* ── Big Lesson Button ── */
+.lesson-btn {
+  width:100%; border:none;
+  border-radius:var(--radius);
+  padding:0; cursor:pointer;
+  transition:transform .18s;
+  margin-bottom:8px;
+  display:block;
+  text-align:left;
+  background:none;
+}
+.lesson-btn:hover  { transform:translateY(-2px); }
+.lesson-btn:active { transform:scale(.98); }
+.lesson-btn-inner {
+  border-radius:var(--radius);
+  padding:14px 16px;
+  display:flex; align-items:center; gap:14px;
+  border:2.5px solid transparent;
+  transition:border-color .2s;
+}
+.lesson-btn.unlocked .lesson-btn-inner { background:var(--surface); border-color:var(--border); }
+.lesson-btn.unlocked:hover .lesson-btn-inner { border-color:var(--brand); }
+.lesson-btn.done .lesson-btn-inner { background:#F0FFF4; border-color:#81C784; }
+.lesson-btn.locked .lesson-btn-inner { background:var(--surface2); border-color:var(--border); opacity:.6; }
+
+.lbi-icon {
+  width:48px; height:48px; border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.5rem; flex-shrink:0;
+  position:relative;
+}
+.lesson-btn.done .lbi-icon::after {
+  content:'✓';
+  position:absolute; bottom:-4px; right:-4px;
+  background:var(--brand); color:#fff;
+  width:18px; height:18px; border-radius:50%;
+  font-size:.65rem; font-weight:800;
+  display:flex; align-items:center; justify-content:center;
+  border:2px solid #fff;
+}
+.lesson-btn.locked .lbi-icon::after {
+  content:'🔒';
+  position:absolute; bottom:-4px; right:-4px;
+  font-size:.7rem;
+}
+.lbi-info { flex:1; }
+.lbi-info .lbi-num {
+  font-size:.68rem; font-weight:800; color:var(--text-3);
+  text-transform:uppercase; letter-spacing:.5px;
+}
+.lbi-info .lbi-title {
+  font-family:var(--font-body);
+  font-weight:700; font-size:.92rem; color:var(--text);
+  line-height:1.3; margin-top:2px;
+}
+.lbi-info .lbi-type {
+  font-size:.72rem; color:var(--text-2); margin-top:3px;
+}
+.lbi-prog {
+  display:flex; flex-direction:column; align-items:flex-end; gap:4px;
+}
+.lbi-prog .prog-track {
+  width:48px; height:6px; background:var(--surface2);
+  border-radius:99px; overflow:hidden;
+  border:1.5px solid var(--border);
+}
+.lbi-prog .prog-fill {
+  height:100%; border-radius:99px;
+  background:var(--brand);
+  transition:width .5s ease;
+}
+.lbi-prog .prog-pct {
+  font-size:.65rem; font-weight:800; color:var(--text-2);
+}
+
+/* ── Lesson View (Fullscreen) ── */
+#lesson-view {
+  display:none;
+  position:fixed; inset:0; z-index:300;
+  background:var(--bg);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.lv-topbar {
+  position:sticky; top:0; z-index:10;
+  background:var(--surface);
+  border-bottom:2.5px solid var(--border);
+  padding:12px 16px;
+  display:flex; align-items:center; gap:12px;
+}
+.lv-back {
+  width:40px; height:40px; border-radius:12px;
+  border:2.5px solid var(--border); background:var(--surface);
+  font-size:1rem; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; transition:background .15s;
+}
+.lv-back:hover { background:var(--surface2); }
+.lv-topbar-info { flex:1; }
+.lv-topbar-info h2 {
+  font-family:var(--font-body);
+  font-weight:800; font-size:.95rem; color:var(--text);
+}
+.lv-topbar-info p { font-size:.72rem; color:var(--text-2); margin-top:1px; }
+.lv-xp-pill {
+  background:var(--brand-light); border:2px solid var(--brand);
+  color:var(--brand-dark); border-radius:20px;
+  padding:4px 10px; font-size:.75rem; font-weight:800;
+  flex-shrink:0;
+}
+
+/* ── Lesson Tabs ── */
+.lv-tabs {
+  display:flex; gap:0;
+  background:var(--surface);
+  border-bottom:2.5px solid var(--border);
+  overflow-x:auto; scrollbar-width:none;
+}
+.lv-tabs::-webkit-scrollbar { display:none; }
+.lv-tab {
+  flex-shrink:0; padding:12px 16px;
+  border:none; background:none;
+  font-family:var(--font-body);
+  font-size:.82rem; font-weight:700;
+  color:var(--text-2); cursor:pointer;
+  border-bottom:3px solid transparent;
+  margin-bottom:-2.5px;
+  transition:all .2s;
+  white-space:nowrap;
+  display:flex; align-items:center; gap:6px;
+}
+.lv-tab.active { color:var(--brand-dark); border-bottom-color:var(--brand-dark); }
+.lv-tab:hover:not(.active) { color:var(--saffron); background:var(--surface2); }
+
+.lv-body { padding:16px 16px 100px; max-width:640px; margin:0 auto; }
+
+/* ── Summary Card ── */
+.summary-card {
+  background:var(--surface);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:18px 20px;
+  margin-bottom:16px;
+}
+.summary-card .sum-title {
+  font-family:var(--font-display);
+  font-size:.75rem; font-weight:800; color:var(--text-2);
+  text-transform:uppercase; letter-spacing:.5px;
+  margin-bottom:8px;
+  display:flex; align-items:center; gap:6px;
+}
+.summary-card .sum-text {
+  font-family:var(--font-body);
+  font-size:.9rem; line-height:1.8; color:var(--text);
+}
+
+/* ── Poem Display ── */
+.poem-card {
+  background:linear-gradient(160deg,#FFFBE6,#FFF3E0);
+  border:2.5px solid #FFD54F;
+  border-radius:var(--radius-lg);
+  padding:24px 20px;
+  margin-bottom:16px;
+  text-align:center;
+}
+.poem-card .pc-title {
+  font-family:var(--font-display);
+  font-size:1.1rem; font-weight:800; color:#E65100;
+  margin-bottom:20px;
+}
+.poem-stanza { margin-bottom:18px; }
+.poem-stanza:last-child { margin-bottom:0; }
+.poem-line {
+  display:block;
+  font-family:var(--font-body);
+  font-size:1rem; line-height:2.1;
+  color:#4E342E; font-weight:500;
+}
+.pc-poet {
+  margin-top:14px; font-size:.8rem;
+  color:#8D6E63; font-style:italic;
+}
+
+/* ── Story Display ── */
+.story-card {
+  background:var(--surface);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:20px;
+  margin-bottom:16px;
+}
+.story-card .sc-kw {
+  background:linear-gradient(90deg,#E3F2FD,#F3E5F5);
+  border-radius:var(--radius-sm);
+  padding:8px 12px;
+  font-size:.78rem; color:#1565C0;
+  font-weight:700; margin-bottom:14px;
+  font-family:var(--font-body);
+  border-left:4px solid var(--blue);
+}
+.story-card .sc-title {
+  font-family:var(--font-body);
+  font-weight:800; font-size:1rem; color:var(--text);
+  margin-bottom:12px;
+}
+.story-text {
+  font-family:var(--font-body);
+  font-size:.92rem; line-height:2; color:#37474F;
+}
+.story-text p { margin-bottom:12px; }
+.story-text p:last-child { margin-bottom:0; }
+
+/* ── Word Grid ── */
+.word-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:8px; margin-bottom:16px;
+}
+.word-chip {
+  background:var(--surface);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius);
+  padding:12px 14px;
+  cursor:default;
+  transition:transform .15s, border-color .15s;
+}
+.word-chip:hover { transform:scale(1.03); border-color:var(--saffron); }
+.word-chip .wc-mr {
+  font-family:var(--font-body);
+  font-weight:800; font-size:.95rem; color:var(--text);
+}
+.word-chip .wc-en { font-size:.75rem; color:var(--text-2); margin-top:3px; }
+.word-chip .wc-top { display:flex; justify-content:space-between; align-items:flex-start; }
+.word-chip .wc-num {
+  font-size:.65rem; font-weight:800;
+  background:var(--surface2); color:var(--text-3);
+  border-radius:6px; padding:2px 6px;
+}
+
+/* ── Q&A Section ── */
+.qa-section-label {
+  background:linear-gradient(90deg,#E8F5E9,#F1F8E9);
+  border:2px solid #A5D6A7;
+  border-radius:var(--radius-sm);
+  padding:10px 14px;
+  margin:16px 0 10px;
+  display:flex; align-items:center; gap:8px;
+  font-family:var(--font-display);
+  font-size:.8rem; font-weight:800;
+  color:#2E7D32;
+  text-transform:uppercase; letter-spacing:.5px;
+}
+
+.q-card {
+  background:var(--surface);
+  border:2.5px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+  margin-bottom:10px;
+  transition:border-color .2s;
+}
+.q-card:hover { border-color:#B0BEC5; }
+.q-card .qc-num {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:28px; height:28px; border-radius:8px;
+  background:var(--surface2); border:2px solid var(--border);
+  font-size:.75rem; font-weight:800; color:var(--text-2);
+  margin-bottom:10px; font-family:var(--font-display);
+}
+.q-card .qc-text {
+  font-family:var(--font-body);
+  font-size:.92rem; font-weight:600; color:var(--text);
+  line-height:1.7; margin-bottom:12px;
+}
+.q-card .qc-en {
+  font-size:.75rem; color:var(--text-3); font-family:'Baloo 2',sans-serif;
+  font-weight:400;
+}
+.reveal-btn {
+  width:100%; padding:10px 14px;
+  background:var(--surface2); border:2.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  font-family:var(--font-body); font-size:.82rem; font-weight:700;
+  color:var(--text-2); cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  transition:all .2s;
+}
+.reveal-btn:hover { background:#E3F2FD; border-color:var(--blue); color:var(--blue-dk); }
+.reveal-btn.shown { background:#E8F5E9; border-color:#A5D6A7; color:#2E7D32; }
+.ans-box {
+  display:none;
+  margin-top:10px;
+  background:#F1F8E9;
+  border:2px solid #A5D6A7;
+  border-radius:var(--radius-sm);
+  padding:12px 14px;
+  font-family:var(--font-body);
+  font-size:.88rem; line-height:1.7; color:#2E7D32;
+  animation:slideDown .25s ease;
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── MCQ ── */
+.mcq-opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+.mcq-btn {
+  padding:10px 12px; border-radius:var(--radius-sm);
+  border:2.5px solid var(--border); background:var(--surface);
+  font-family:var(--font-body); font-size:.85rem; font-weight:600;
+  color:var(--text); cursor:pointer;
+  transition:all .2s; text-align:left;
+  display:flex; align-items:center; gap:8px;
+}
+.mcq-btn:hover:not(:disabled) { border-color:var(--blue); background:#E3F2FD; }
+.mcq-btn .mcq-letter {
+  width:24px; height:24px; border-radius:7px;
+  background:var(--surface2); border:2px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:.7rem; font-weight:800; color:var(--text-2);
+  flex-shrink:0;
+}
+.mcq-btn.correct { background:#E8F5E9; border-color:#66BB6A; color:#1B5E20; }
+.mcq-btn.correct .mcq-letter { background:#66BB6A; border-color:#66BB6A; color:#fff; }
+.mcq-btn.wrong   { background:#FFEBEE; border-color:#EF9A9A; color:#B71C1C; }
+.mcq-btn.wrong   .mcq-letter { background:#EF9A9A; border-color:#EF9A9A; color:#fff; }
+.mcq-btn:disabled { cursor:not-allowed; }
+
+/* ── True/False ── */
+.tf-item {
+  background:var(--surface); border:2.5px solid var(--border);
+  border-radius:var(--radius); padding:12px 14px;
+  margin-bottom:8px; display:flex; align-items:flex-start; gap:12px;
+}
+.tf-text { flex:1; font-family:var(--font-body); font-size:.88rem; color:var(--text); line-height:1.6; }
+.tf-btns { display:flex; gap:6px; flex-shrink:0; }
+.tf-btn {
+  padding:6px 12px; border-radius:var(--radius-sm);
+  border:2.5px solid var(--border); background:var(--surface);
+  font-size:.78rem; font-weight:800; cursor:pointer; transition:all .2s;
+}
+.tf-btn:hover { border-color:var(--blue); background:#E3F2FD; }
+.tf-btn.correct { background:#E8F5E9; border-color:#66BB6A; color:#1B5E20; }
+.tf-btn.wrong   { background:#FFEBEE; border-color:#EF9A9A; color:#B71C1C; }
+
+/* ── Fill in Blank ── */
+.fill-item {
+  background:var(--surface); border:2.5px solid var(--border);
+  border-radius:var(--radius); padding:14px;
+  margin-bottom:10px;
+}
+.fill-sentence {
+  font-family:var(--font-body); font-size:.92rem;
+  color:var(--text); line-height:1.8; margin-bottom:10px;
+}
+.fill-blank-marker {
+  display:inline-block; min-width:80px;
+  border-bottom:3px solid var(--purple-dk);
+  color:var(--purple-dk); font-weight:800;
+  padding:0 4px; text-align:center;
+}
+.fill-input {
+  width:100%; padding:10px 14px;
+  border:2.5px solid var(--border); border-radius:var(--radius-sm);
+  font-family:var(--font-body); font-size:.92rem;
+  color:var(--text); background:var(--surface);
+  outline:none; transition:border-color .2s;
+}
+.fill-input:focus { border-color:var(--purple-dk); }
+.fill-check-btn {
+  margin-top:8px; padding:9px 18px;
+  background:var(--saffron); border:none; border-radius:var(--radius-sm);
+  font-family:var(--font-body); font-weight:800; font-size:.82rem;
+  color:#fff; cursor:pointer; transition:background .2s;
+}
+.fill-check-btn:hover { background:var(--saffron-dk); }
+.fill-feedback {
+  display:none; margin-top:8px; padding:9px 12px;
+  border-radius:var(--radius-sm); font-family:var(--font-body); font-size:.85rem;
+}
+.fill-feedback.ok { background:#E8F5E9; border:2px solid #A5D6A7; color:#1B5E20; }
+.fill-feedback.no { background:#FFEBEE; border:2px solid #FFCDD2; color:#B71C1C; }
+
+/* ── Grammar Table ── */
+.gr-card {
+  background:var(--surface); border:2.5px solid var(--border);
+  border-radius:var(--radius); margin-bottom:12px; overflow:hidden;
+}
+.gr-card-hdr {
+  padding:12px 16px;
+  background:linear-gradient(90deg,var(--surface2),var(--surface));
+  border-bottom:2px solid var(--border);
+  font-family:var(--font-display);
+  font-weight:800; font-size:.88rem; color:var(--text);
+  display:flex; align-items:center; gap:8px;
+}
+.gr-table {
+  width:100%; border-collapse:collapse;
+  font-family:var(--font-body); font-size:.88rem;
+}
+.gr-table th {
+  background:var(--surface2); color:var(--text-2);
+  padding:8px 12px; text-align:left;
+  font-weight:800; font-size:.75rem;
+  text-transform:uppercase; letter-spacing:.4px;
+  border-bottom:2px solid var(--border);
+}
+.gr-table td { padding:9px 12px; border-bottom:1.5px solid var(--border); }
+.gr-table tr:last-child td { border-bottom:none; }
+.gr-table tr:hover td { background:var(--surface2); }
+.gr-hl { color:var(--saffron-dk); font-weight:700; }
+
+/* ── Mark Done Button ── */
+.done-btn {
+  width:100%; margin-top:20px;
+  padding:16px; border:none;
+  border-radius:var(--radius);
+  background:var(--brand); color:#fff;
+  font-family:var(--font-body); font-size:1rem; font-weight:800;
+  cursor:pointer;
+  box-shadow:0 4px 0 var(--brand-dark);
+  transition:all .15s;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.done-btn:hover { background:#64D90A; transform:translateY(-2px); box-shadow:0 6px 0 var(--brand-dark); }
+.done-btn:active { transform:translateY(2px); box-shadow:0 2px 0 var(--brand-dark); }
+
+/* ── Quiz Panel ── */
+.quiz-hero {
+  background:linear-gradient(160deg,#1CB0F6,#0B92CC);
+  border-radius:var(--radius-lg);
+  padding:24px 20px;
+  text-align:center;
+  margin-bottom:20px;
+  box-shadow:0 6px 24px rgba(28,176,246,.3);
+  position:relative; overflow:hidden;
+}
+.quiz-hero::before {
+  content:'🎯';
+  position:absolute; right:20px; top:50%;
+  transform:translateY(-50%);
+  font-size:5rem; opacity:.1;
+}
+.quiz-hero h2 {
+  font-family:var(--font-display);
+  font-size:1.5rem; font-weight:800; color:#fff;
+  margin-bottom:4px;
+}
+.quiz-hero p { font-size:.88rem; color:rgba(255,255,255,.85); font-family:var(--font-body); }
+
+.quiz-ch-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:8px; margin-bottom:16px;
+}
+.qcb {
+  background:var(--surface); border:2.5px solid var(--border);
+  border-radius:var(--radius); padding:10px 6px;
+  cursor:pointer; text-align:center; transition:all .2s;
+}
+.qcb:hover { border-color:var(--blue); background:#E3F2FD; }
+.qcb.selected { border-color:var(--blue); background:#E3F2FD; box-shadow:0 0 0 3px rgba(28,176,246,.2); }
+.qcb .qcb-icon { font-size:1.4rem; margin-bottom:3px; }
+.qcb .qcb-name { font-size:.7rem; font-weight:700; color:var(--text); line-height:1.3; font-family:var(--font-body); }
+
+.start-quiz-btn {
+  width:100%; padding:16px;
+  background:var(--blue); border:none;
+  border-radius:var(--radius);
+  font-family:var(--font-body); font-size:1rem; font-weight:800;
+  color:#fff; cursor:pointer;
+  box-shadow:0 4px 0 var(--blue-dk);
+  transition:all .15s; margin-bottom:16px;
+}
+.start-quiz-btn:hover { transform:translateY(-2px); box-shadow:0 6px 0 var(--blue-dk); }
+.start-quiz-btn:active { transform:translateY(2px); box-shadow:0 2px 0 var(--blue-dk); }
+
+/* ── Quiz Arena ── */
+#quiz-arena { display:none; }
+.qa-hdr {
+  display:flex; align-items:center; gap:10px;
+  margin-bottom:10px;
+}
+.qa-hdr .qa-close {
+  width:36px; height:36px; border-radius:10px;
+  border:2.5px solid var(--border); background:var(--surface);
+  font-size:.9rem; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.qa-prog-track {
+  flex:1; height:16px; background:var(--surface2);
+  border-radius:99px; overflow:hidden;
+  border:2px solid var(--border);
+}
+.qa-prog-fill {
+  height:100%; border-radius:99px;
+  background:linear-gradient(90deg,var(--brand),#78E000);
+  transition:width .4s cubic-bezier(.34,1.56,.64,1);
+}
+.qa-hearts { font-size:.88rem; font-weight:800; color:var(--red); flex-shrink:0; }
+
+.qa-q-card {
+  background:var(--surface); border:2.5px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:22px 18px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow-sm);
+}
+.qa-q-type {
+  display:inline-flex; align-items:center; gap:5px;
+  background:#E8F5E9; border:2px solid #A5D6A7;
+  border-radius:var(--radius-sm);
+  padding:3px 10px; font-size:.7rem; font-weight:800;
+  color:#2E7D32; margin-bottom:12px;
+  text-transform:uppercase; letter-spacing:.4px;
+}
+.qa-q-text {
+  font-family:var(--font-body); font-size:1rem; font-weight:700;
+  color:var(--text); line-height:1.7; margin-bottom:16px;
+}
+.qa-opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.qa-opt {
+  padding:12px; border-radius:var(--radius-sm);
+  border:2.5px solid var(--border); background:var(--surface);
+  font-family:var(--font-body); font-size:.88rem; font-weight:600;
+  color:var(--text); cursor:pointer;
+  transition:all .2s; text-align:left;
+  display:flex; align-items:center; gap:8px;
+}
+.qa-opt:hover:not(:disabled) { border-color:var(--blue); background:#E3F2FD; transform:scale(1.02); }
+.qa-opt:disabled { cursor:not-allowed; }
+.qa-opt .qa-letter {
+  width:26px; height:26px; border-radius:8px;
+  background:var(--surface2); border:2px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:.72rem; font-weight:800; color:var(--text-2); flex-shrink:0;
+}
+.qa-opt.correct { background:#E8F5E9; border-color:#66BB6A; color:#1B5E20; }
+.qa-opt.correct .qa-letter { background:#66BB6A; border-color:#66BB6A; color:#fff; }
+.qa-opt.wrong   { background:#FFEBEE; border-color:#EF9A9A; color:#B71C1C; }
+.qa-opt.wrong   .qa-letter { background:#EF9A9A; border-color:#EF9A9A; color:#fff; }
+
+/* ── Answer Feedback Bar (Duolingo style) ── */
+.ans-feedback-bar {
+  position:fixed; bottom:0; left:0; right:0;
+  padding:20px 20px calc(20px + env(safe-area-inset-bottom));
+  z-index:50; display:none;
+  animation:slideUp .25s ease;
+}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.ans-feedback-bar.correct-bar { background:#D7FFB8; border-top:3px solid #58CC02; }
+.ans-feedback-bar.wrong-bar   { background:#FFDFE0; border-top:3px solid #FF4B4B; }
+.afb-inner { max-width:640px; margin:0 auto; display:flex; align-items:center; gap:14px; }
+.afb-icon { font-size:1.8rem; flex-shrink:0; }
+.afb-msg .afb-title {
+  font-family:var(--font-display); font-weight:800; font-size:1rem;
+}
+.afb-msg .afb-title.c { color:#2E7D32; }
+.afb-msg .afb-title.w { color:#B71C1C; }
+.afb-msg .afb-ans { font-family:var(--font-body); font-size:.85rem; color:var(--text-2); margin-top:2px; }
+.afb-next {
+  margin-left:auto; padding:12px 24px;
+  border:none; border-radius:var(--radius);
+  font-family:var(--font-body); font-weight:800; font-size:.9rem;
+  cursor:pointer; flex-shrink:0; transition:all .15s;
+  box-shadow:0 4px 0;
+}
+.correct-bar .afb-next { background:var(--brand); color:#fff; box-shadow-color:var(--brand-dark); box-shadow:0 4px 0 var(--brand-dark); }
+.correct-bar .afb-next:hover { transform:translateY(-2px); box-shadow:0 6px 0 var(--brand-dark); }
+.wrong-bar   .afb-next { background:var(--red); color:#fff; box-shadow:0 4px 0 var(--red-dk); }
+.wrong-bar   .afb-next:hover { transform:translateY(-2px); box-shadow:0 6px 0 var(--red-dk); }
+
+/* ── Quiz Result ── */
+#quiz-result { display:none; text-align:center; padding:20px 0; }
+.qr-trophy {
+  font-size:5rem; margin-bottom:10px;
+  animation:trophyBounce .6s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes trophyBounce{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1) rotate(0)}}
+#quiz-result h2 {
+  font-family:var(--font-display); font-size:1.8rem; font-weight:800; color:var(--text);
+}
+.qr-score-ring {
+  width:120px; height:120px; border-radius:50%;
+  border:8px solid var(--brand);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  margin:16px auto;
+  background:var(--surface);
+  box-shadow:0 0 0 4px var(--brand-light);
+}
+.qr-score-ring .qrs-num {
+  font-family:var(--font-display); font-size:2rem; font-weight:800; color:var(--brand-dark);
+  line-height:1;
+}
+.qr-score-ring .qrs-lbl { font-size:.72rem; font-weight:800; color:var(--text-2); }
+.qr-msg {
+  font-family:var(--font-body); font-size:.95rem; color:var(--text-2);
+  margin-bottom:24px; line-height:1.5;
+}
+.qr-again-btn {
+  padding:14px 36px;
+  background:var(--brand); border:none; border-radius:var(--radius);
+  font-family:var(--font-body); font-size:1rem; font-weight:800;
+  color:#fff; cursor:pointer;
+  box-shadow:0 4px 0 var(--brand-dark);
+  transition:all .15s;
+}
+.qr-again-btn:hover { transform:translateY(-2px); box-shadow:0 6px 0 var(--brand-dark); }
+
+/* ── Progress Panel ── */
+.prog-hero-card {
+  background:linear-gradient(160deg,#667EEA,#764BA2);
+  border-radius:var(--radius-lg);
+  padding:24px 20px;
+  color:#fff;
+  margin-bottom:20px;
+  box-shadow:0 8px 32px rgba(118,75,162,.3);
+  display:flex; align-items:center; gap:16px;
+}
+.phc-left .phc-xp {
+  font-family:var(--font-display); font-size:2.8rem; font-weight:800; line-height:1;
+}
+.phc-left .phc-lbl { font-size:.78rem; opacity:.85; margin-top:3px; font-weight:600; }
+.phc-right .phc-msg { font-size:.9rem; line-height:1.5; opacity:.95; font-family:var(--font-body); }
+.phc-right .phc-sub { font-size:.78rem; opacity:.75; margin-top:4px; }
+
+.badge-grid {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:10px; margin-bottom:20px;
+}
+.badge-item { text-align:center; }
+.badge-icon {
+  width:60px; height:60px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.7rem; margin:0 auto 6px;
+  transition:transform .2s;
+}
+.badge-icon:hover { transform:scale(1.1); }
+.badge-icon.earned { box-shadow:0 4px 16px rgba(0,0,0,.15); }
+.badge-icon.locked { filter:grayscale(1); opacity:.35; background:var(--surface2)!important; }
+.badge-name { font-size:.65rem; font-weight:700; color:var(--text-2); line-height:1.3; }
+.badge-name.locked { color:var(--text-3); }
+
+.ch-prog-item {
+  background:var(--surface); border:2.5px solid var(--border);
+  border-radius:var(--radius); padding:12px 14px;
+  margin-bottom:8px; display:flex; align-items:center; gap:12px;
+  cursor:pointer; transition:all .2s;
+}
+.ch-prog-item:hover { border-color:var(--brand); transform:translateX(4px); }
+.cpi-icon { font-size:1.4rem; }
+.cpi-info { flex:1; }
+.cpi-info h4 { font-family:var(--font-body); font-size:.88rem; font-weight:700; color:var(--text); }
+.cpi-bar { height:5px; background:var(--surface2); border-radius:99px; margin-top:5px; border:1.5px solid var(--border); overflow:hidden; }
+.cpi-fill { height:100%; background:linear-gradient(90deg,var(--saffron),var(--yellow)); border-radius:99px; transition:width .5s; }
+.cpi-pct { font-size:.8rem; font-weight:800; color:var(--saffron-dk); flex-shrink:0; }
+
+/* ── Daily Challenge Card ── */
+.daily-card {
+  background:linear-gradient(135deg,#CE82FF,#A560E8);
+  border-radius:var(--radius-lg);
+  padding:18px 20px;
+  margin-bottom:20px;
+  cursor:pointer;
+  box-shadow:0 6px 24px rgba(165,96,232,.3);
+  transition:transform .2s, box-shadow .2s;
+  position:relative; overflow:hidden;
+}
+.daily-card::after {
+  content:'🌟'; position:absolute; right:16px; top:50%;
+  transform:translateY(-50%); font-size:3.5rem; opacity:.15;
+}
+.daily-card:hover { transform:translateY(-3px); box-shadow:0 10px 32px rgba(165,96,232,.4); }
+.daily-card:active { transform:scale(.98); }
+.dc-row { display:flex; align-items:center; gap:12px; }
+.dc-icon { font-size:2rem; }
+.dc-info .dc-lbl {
+  font-family:var(--font-display); font-size:.72rem; font-weight:800;
+  color:rgba(255,255,255,.8); text-transform:uppercase; letter-spacing:.5px;
+}
+.dc-info .dc-title {
+  font-family:var(--font-body); font-weight:700; font-size:.92rem; color:#fff; margin-top:2px;
+}
+.dc-xp {
+  margin-left:auto; background:rgba(255,255,255,.2);
+  border:2px solid rgba(255,255,255,.3);
+  border-radius:20px; padding:4px 10px;
+  font-size:.78rem; font-weight:800; color:#fff; flex-shrink:0;
+}
+
+/* ── Rajyageet Card ── */
+.rajyageet-card {
+  background:linear-gradient(135deg,#FF9600,#FF6B00);
+  border-radius:var(--radius-lg);
+  padding:16px 20px;
+  margin-bottom:20px;
+  cursor:pointer;
+  box-shadow:0 6px 24px rgba(255,150,0,.3);
+  transition:transform .2s;
+}
+.rajyageet-card:hover { transform:translateY(-3px); }
+.rjc-row { display:flex; align-items:center; gap:12px; }
+.rjc-row .rjc-icon { font-size:2rem; }
+.rjc-info .rjc-lbl { font-size:.7rem; font-weight:800; color:rgba(255,255,255,.8); text-transform:uppercase; letter-spacing:.5px; }
+.rjc-info .rjc-title { font-family:var(--font-body); font-weight:700; font-size:.9rem; color:#fff; margin-top:2px; }
+
+/* ── Modal Overlay ── */
+.modal-overlay {
+  display:none; position:fixed; inset:0;
+  background:rgba(28,39,76,.5);
+  z-index:400; align-items:flex-end; justify-content:center;
+  backdrop-filter:blur(4px);
+}
+.modal-overlay.show { display:flex; animation:fadeBg .2s ease; }
+@keyframes fadeBg{from{opacity:0}to{opacity:1}}
+.modal-sheet {
+  background:var(--surface);
+  border-radius:28px 28px 0 0;
+  width:100%; max-width:640px;
+  padding:24px 20px 50px;
+  max-height:85dvh; overflow-y:auto;
+  animation:sheetUp .3s cubic-bezier(.34,1.1,.64,1);
+}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-hdr {
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:16px;
+}
+.modal-hdr h2 {
+  font-family:var(--font-display); font-size:1.1rem; font-weight:800; color:var(--text);
+}
+.modal-close {
+  width:32px; height:32px; border-radius:10px;
+  border:2px solid var(--border); background:var(--surface2);
+  font-size:.88rem; cursor:pointer; display:flex;
+  align-items:center; justify-content:center;
+  transition:background .15s;
+}
+.modal-close:hover { background:var(--border); }
+
+/* ── Dict Search ── */
+.dict-search {
+  width:100%; padding:12px 16px;
+  border:2.5px solid var(--border); border-radius:var(--radius);
+  font-family:var(--font-body); font-size:.92rem;
+  color:var(--text); background:var(--surface);
+  outline:none; margin-bottom:14px; transition:border-color .2s;
+}
+.dict-search:focus { border-color:var(--saffron); }
+.dict-word-item {
+  background:var(--surface2); border:2px solid var(--border);
+  border-radius:var(--radius-sm); padding:11px 14px;
+  margin-bottom:7px; cursor:default;
+  transition:border-color .15s;
+}
+.dict-word-item:hover { border-color:var(--saffron); }
+.dict-word-item .dwi-mr { font-family:var(--font-body); font-weight:800; font-size:.95rem; color:var(--text); }
+.dict-word-item .dwi-en { font-size:.78rem; color:var(--text-2); margin-top:3px; }
+.dict-word-item .dwi-ch { font-size:.68rem; color:var(--brand-dark); font-weight:700; margin-top:3px; }
+
+/* ── Fill Practice Modal ── */
+.fill-prog-bar {
+  height:8px; background:var(--surface2); border-radius:99px;
+  overflow:hidden; margin-bottom:16px; border:2px solid var(--border);
+}
+.fill-prog-fill {
+  height:100%; border-radius:99px;
+  background:linear-gradient(90deg,var(--purple-dk),var(--blue));
+  transition:width .4s;
+}
+.fill-q-card {
+  background:linear-gradient(135deg,#F3E5F5,#EDE7F6);
+  border:2px solid #CE93D8; border-radius:var(--radius-lg);
+  padding:18px; margin-bottom:14px;
+}
+.fill-q-card .fqc-lbl {
+  font-size:.7rem; font-weight:800; color:#7B1FA2;
+  text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px;
+}
+.fill-q-card .fqc-sentence {
+  font-family:var(--font-body); font-size:1rem;
+  font-weight:600; color:var(--text); line-height:1.8;
+}
+.fill-q-card .fqc-hint { font-size:.72rem; color:#7B1FA2; margin-top:8px; }
+.fill-modal-input {
+  width:100%; padding:12px 16px;
+  border:2.5px solid var(--border); border-radius:var(--radius);
+  font-family:var(--font-body); font-size:.95rem;
+  color:var(--text); background:var(--surface);
+  outline:none; transition:border-color .2s; margin-bottom:8px;
+}
+.fill-modal-input:focus { border-color:var(--purple-dk); }
+.fill-modal-btn {
+  width:100%; padding:14px;
+  background:linear-gradient(135deg,var(--purple-dk),var(--blue));
+  border:none; border-radius:var(--radius);
+  font-family:var(--font-body); font-size:.95rem; font-weight:800;
+  color:#fff; cursor:pointer; transition:opacity .2s;
+}
+.fill-modal-btn:hover { opacity:.88; }
+.fill-modal-fb {
+  display:none; padding:11px 14px;
+  border-radius:var(--radius-sm); font-family:var(--font-body); font-size:.88rem;
+  margin-top:8px;
+}
+.fill-modal-fb.ok { background:#E8F5E9; border:2px solid #A5D6A7; color:#1B5E20; }
+.fill-modal-fb.no { background:#FFEBEE; border:2px solid #FFCDD2; color:#B71C1C; }
+
+/* ── Daily Challenge Modal ── */
+.dc-modal-q {
+  background:linear-gradient(160deg,#CE82FF,#A560E8);
+  border-radius:var(--radius-lg); padding:20px;
+  margin-bottom:14px; color:#fff;
+}
+.dc-modal-q .dcm-ch { font-size:.72rem; font-weight:800; opacity:.8; text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+.dc-modal-q .dcm-q { font-family:var(--font-body); font-size:1rem; font-weight:700; line-height:1.6; }
+.dc-reveal-btn {
+  width:100%; padding:14px;
+  background:linear-gradient(135deg,var(--saffron),var(--yellow));
+  border:none; border-radius:var(--radius);
+  font-family:var(--font-body); font-size:.95rem; font-weight:800;
+  color:var(--navy); cursor:pointer; transition:opacity .2s;
+  box-shadow:0 4px 0 var(--saffron-dk); margin-bottom:10px;
+}
+.dc-reveal-btn:hover { opacity:.9; }
+.dc-ans-box {
+  display:none;
+  background:#E8F5E9; border:2px solid #A5D6A7;
+  border-radius:var(--radius); padding:14px 16px;
+  font-family:var(--font-body); font-size:.92rem;
+  color:#1B5E20; line-height:1.7;
+}
+
+/* ── Rajyageet Modal ── */
+.rjm-poem {
+  background:linear-gradient(160deg,#FFF3E0,#FFF8E1);
+  border:2px solid #FFD54F; border-radius:var(--radius-lg);
+  padding:20px 18px; text-align:center;
+}
+.rjm-poem .rjm-line {
+  display:block;
+  font-family:var(--font-body); font-size:.95rem; line-height:2.1; color:#4E342E;
+}
+.rjm-poem .rjm-line.bold { font-weight:800; }
+
+/* ── Toast ── */
+.toast {
+  position:fixed; bottom:84px; left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--navy); color:#fff;
+  padding:11px 22px; border-radius:99px;
+  font-family:var(--font-display); font-size:.88rem; font-weight:700;
+  opacity:0; pointer-events:none;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  z-index:9000; white-space:nowrap;
+  box-shadow:var(--shadow);
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ── Confetti ── */
+.confetti-wrap { position:fixed; inset:0; pointer-events:none; z-index:9100; overflow:hidden; }
+.conf { position:absolute; animation:confFall linear forwards; border-radius:2px; }
+@keyframes confFall{from{top:-20px;opacity:1}to{top:110dvh;opacity:0}}
+
+/* ── XP Popup ── */
+.xp-popup {
+  position:fixed; z-index:9200;
+  font-family:var(--font-display);
+  font-size:1.3rem; font-weight:800;
+  color:var(--brand); pointer-events:none;
+  animation:xpFloat 1.2s ease forwards;
+  text-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+@keyframes xpFloat{
+  0%  {opacity:1;transform:translateY(0) scale(1);}
+  60% {opacity:1;transform:translateY(-40px) scale(1.1);}
+  100%{opacity:0;transform:translateY(-70px) scale(.8);}
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width:4px; height:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:99px; }
+
+/* ── Responsive ── */
+@media(max-width:480px){
+  .quiz-ch-grid{grid-template-columns:repeat(3,1fr);}
+  .badge-grid{grid-template-columns:repeat(3,1fr);}
+  .qa-opts,.mcq-opts{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">🌈</div>
+  <div class="loader-title">सप्तरंग</div>
+  <div class="loader-sub">Swarup's Marathi · Class 4</div>
+  <div class="loader-dots"><span></span><span></span><span></span></div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo">
+    <div class="tl-icon">🌈</div>
+    <div class="tl-name">सप्तरंग</div>
+  </div>
+  <div class="topbar-stats">
+    <div class="tstat streak">🔥 <span id="hdr-streak">0</span></div>
+    <div class="tstat gems">⭐ <span id="hdr-stars">0</span></div>
+    <div class="tstat hearts">❤️ <span id="hdr-hearts">5</span></div>
+  </div>
+</div>
+
+<!-- XP BAR -->
+<div class="xp-bar-wrap">
+  <div class="xp-bar-label">
+    <span>आजचे XP</span>
+    <span id="xp-label">0 / 100 XP</span>
+  </div>
+  <div class="xp-bar-track">
+    <div class="xp-bar-fill" id="xp-bar-fill" style="width:0%"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+<!-- ── HOME ── -->
+<div class="panel active" id="panel-home">
+
+  <div class="streak-banner">
+    <div class="sb-left">
+      <div class="sb-num" id="sb-streak">0</div>
+      <div class="sb-label">दिवस स्ट्रीक 🔥</div>
+    </div>
+    <div class="sb-msg" id="sb-msg">आज शिकणे सुरू करा!<br>मराठी वाचन करा, तारे मिळवा. ⭐</div>
+  </div>
+
+  <!-- Daily Challenge -->
+  <div class="daily-card" onclick="openDailyChallenge()">
+    <div class="dc-row">
+      <div class="dc-icon" id="dc-emoji">🌟</div>
+      <div class="dc-info">
+        <div class="dc-lbl">आजचे आव्हान</div>
+        <div class="dc-title" id="dc-title">प्रश्न पाहण्यासाठी टॅप करा</div>
+      </div>
+      <div class="dc-xp">+5 ⭐</div>
+    </div>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="qs-row">
+    <div class="qs-card">
+      <div class="qsc-icon">📖</div>
+      <div class="qsc-num" id="qs-lessons">0/14</div>
+      <div class="qsc-lbl">पाठ केले</div>
+    </div>
+    <div class="qs-card">
+      <div class="qsc-icon">🎯</div>
+      <div class="qsc-num" id="qs-quizzes">0</div>
+      <div class="qsc-lbl">प्रश्नमंजुषा</div>
+    </div>
+    <div class="qs-card">
+      <div class="qsc-icon">✍️</div>
+      <div class="qsc-num" id="qs-fills">0</div>
+      <div class="qsc-lbl">जागा भरल्या</div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="qa-row">
+    <button class="qa-card" style="background:linear-gradient(135deg,#1CB0F6,#0B92CC)" onclick="showPanel('quiz')">
+      <span class="qac-icon">🎯</span>
+      <div>
+        <div class="qac-label">प्रश्नमंजुषा</div>
+        <div class="qac-sub">Quiz Time!</div>
+      </div>
+    </button>
+    <button class="qa-card" style="background:linear-gradient(135deg,#FF9600,#E08600)" onclick="openDict()">
+      <span class="qac-icon">📖</span>
+      <div>
+        <div class="qac-label">शब्दकोश</div>
+        <div class="qac-sub">Dictionary</div>
+      </div>
+    </button>
+    <button class="qa-card" style="background:linear-gradient(135deg,#CE82FF,#A560E8)" onclick="openFillPractice()">
+      <span class="qac-icon">✏️</span>
+      <div>
+        <div class="qac-label">जागा भरा</div>
+        <div class="qac-sub">Fill in Blanks</div>
+      </div>
+    </button>
+    <button class="qa-card" style="background:linear-gradient(135deg,#FF4B4B,#EA2B2B)" onclick="openRajyageet()">
+      <span class="qac-icon">🎵</span>
+      <div>
+        <div class="qac-label">राज्यगीत</div>
+        <div class="qac-sub">State Anthem</div>
+      </div>
+    </button>
+  </div>
+
+  <!-- Chapter Path -->
+  <div class="sec-title"><span>📚</span> सर्व पाठ</div>
+  <div id="home-ch-path"></div>
+</div>
+
+<!-- ── LESSONS ── -->
+<div class="panel" id="panel-lessons">
+  <div class="sec-title" style="margin-bottom:16px"><span>📚</span> पाठांची यादी</div>
+  <div id="lessons-ch-path"></div>
+</div>
+
+<!-- ── QUIZ ── -->
+<div class="panel" id="panel-quiz">
+  <div id="quiz-setup">
+    <div class="quiz-hero">
+      <h2>🎯 प्रश्नमंजुषा</h2>
+      <p>पाठ निवडा आणि खेळ सुरू करा!</p>
+    </div>
+    <div class="sec-title" style="margin-bottom:12px"><span>📖</span> पाठ निवडा</div>
+    <div class="quiz-ch-grid" id="quiz-ch-grid"></div>
+    <button class="start-quiz-btn" onclick="startQuiz()">🎮 सुरू करा!</button>
+  </div>
+
+  <div id="quiz-arena">
+    <div class="qa-hdr">
+      <button class="qa-close" onclick="resetQuiz()">✕</button>
+      <div class="qa-prog-track">
+        <div class="qa-prog-fill" id="qa-prog-fill" style="width:0%"></div>
+      </div>
+      <div class="qa-hearts">❤️ <span id="qa-hearts">5</span></div>
+    </div>
+    <div class="qa-q-card">
+      <div class="qa-q-type" id="qa-type">बहुपर्यायी</div>
+      <div class="qa-q-text" id="qa-text"></div>
+      <div class="qa-opts" id="qa-opts"></div>
+    </div>
+  </div>
+
+  <div id="quiz-result">
+    <div class="qr-trophy" id="qr-trophy">🏆</div>
+    <h2 id="qr-title">शाब्बास!</h2>
+    <div class="qr-score-ring">
+      <div class="qrs-num" id="qr-score">-</div>
+      <div class="qrs-lbl">SCORE</div>
+    </div>
+    <div class="qr-msg" id="qr-msg"></div>
+    <button class="qr-again-btn" onclick="resetQuiz()">🔄 पुन्हा खेळा</button>
+  </div>
+</div>
+
+<!-- ── GRAMMAR ── -->
+<div class="panel" id="panel-grammar">
+  <div class="sec-title"><span>📝</span> व्याकरण</div>
+  <div id="grammar-content"></div>
+</div>
+
+<!-- ── PROGRESS ── -->
+<div class="panel" id="panel-progress">
+  <div class="prog-hero-card">
+    <div class="phc-left">
+      <div class="phc-xp" id="prog-xp">0</div>
+      <div class="phc-lbl">एकूण XP / तारे</div>
+    </div>
+    <div class="phc-right">
+      <div class="phc-msg" id="prog-msg">आज शिकणे सुरू करा!</div>
+      <div class="phc-sub" id="prog-sub">अजून पाठ शिका 🌟</div>
+    </div>
+  </div>
+  <div class="sec-title"><span>🏅</span> बॅजेस</div>
+  <div class="badge-grid" id="badge-grid"></div>
+  <div class="sec-title" style="margin-top:16px"><span>📊</span> पाठनिहाय प्रगती</div>
+  <div id="ch-prog-list"></div>
+</div>
+
+</main>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="bnav-item active" onclick="showPanel('home')">
+    <span class="bni">🏠</span><span class="bnl">मुख्य</span>
+  </button>
+  <button class="bnav-item" onclick="showPanel('lessons')">
+    <span class="bni">📚</span><span class="bnl">पाठ</span>
+  </button>
+  <button class="bnav-item" onclick="showPanel('quiz')">
+    <span class="bni">🎯</span><span class="bnl">प्रश्न</span>
+  </button>
+  <button class="bnav-item" onclick="showPanel('grammar')">
+    <span class="bni">📝</span><span class="bnl">व्याकरण</span>
+  </button>
+  <button class="bnav-item" onclick="showPanel('progress')">
+    <span class="bni">🏆</span><span class="bnl">प्रगती</span>
+  </button>
+</div>
+
+</div><!-- #app -->
+
+<!-- LESSON VIEW (fullscreen) -->
+<div id="lesson-view">
+  <div class="lv-topbar">
+    <button class="lv-back" onclick="closeLV()">←</button>
+    <div class="lv-topbar-info">
+      <h2 id="lv-title"></h2>
+      <p id="lv-sub"></p>
+    </div>
+    <div class="lv-xp-pill" id="lv-xp-pill">+10 ⭐</div>
+  </div>
+  <div class="lv-tabs" id="lv-tabs">
+    <button class="lv-tab active" onclick="switchLT('content',this)">📖 पाठ</button>
+    <button class="lv-tab" onclick="switchLT('words',this)">📚 शब्द</button>
+    <button class="lv-tab" onclick="switchLT('questions',this)">❓ प्रश्न</button>
+    <button class="lv-tab" onclick="switchLT('practice',this)">✏️ सराव</button>
+  </div>
+  <div class="lv-body">
+    <div id="lv-content"></div>
+    <div id="lv-words" style="display:none"></div>
+    <div id="lv-questions" style="display:none"></div>
+    <div id="lv-practice" style="display:none"></div>
+  </div>
+</div>
+
+<!-- ANSWER FEEDBACK BAR -->
+<div class="ans-feedback-bar" id="ans-feedback-bar">
+  <div class="afb-inner">
+    <div class="afb-icon" id="afb-icon"></div>
+    <div class="afb-msg">
+      <div class="afb-title" id="afb-title"></div>
+      <div class="afb-ans" id="afb-ans"></div>
+    </div>
+    <button class="afb-next" id="afb-next" onclick="nextQ()">पुढे →</button>
+  </div>
+</div>
+
+<!-- DICT MODAL -->
+<div class="modal-overlay" id="dict-modal">
+  <div class="modal-sheet" style="height:82dvh;display:flex;flex-direction:column">
+    <div class="modal-hdr">
+      <h2>📖 शब्दकोश · Dictionary</h2>
+      <button class="modal-close" onclick="closeModal('dict-modal')">✕</button>
+    </div>
+    <input class="dict-search" id="dict-input" type="text"
+      placeholder="🔍 मराठी किंवा English शब्द शोधा..."
+      oninput="renderDictResults(this.value)">
+    <div id="dict-results" style="flex:1;overflow-y:auto"></div>
+  </div>
+</div>
+
+<!-- FILL PRACTICE MODAL -->
+<div class="modal-overlay" id="fill-modal">
+  <div class="modal-sheet">
+    <div class="modal-hdr">
+      <h2>✏️ रिकाम्या जागा भरा</h2>
+      <button class="modal-close" onclick="closeModal('fill-modal')">✕</button>
+    </div>
+    <div id="fill-modal-body"></div>
+  </div>
+</div>
+
+<!-- DAILY CHALLENGE MODAL -->
+<div class="modal-overlay" id="daily-modal">
+  <div class="modal-sheet">
+    <div class="modal-hdr">
+      <h2>🌟 आजचे आव्हान</h2>
+      <button class="modal-close" onclick="closeModal('daily-modal')">✕</button>
+    </div>
+    <div id="daily-modal-body"></div>
+  </div>
+</div>
+
+<!-- RAJYAGEET MODAL -->
+<div class="modal-overlay" id="rajyageet-modal">
+  <div class="modal-sheet">
+    <div class="modal-hdr">
+      <h2>🎵 महाराष्ट्र राज्यगीत</h2>
+      <button class="modal-close" onclick="closeModal('rajyageet-modal')">✕</button>
+    </div>
+    <div class="rjm-poem" id="rjm-poem"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+<div class="confetti-wrap" id="confetti-wrap"></div>
+
+<script>
+
+
+const CHAPTERS = [
+{
+  id:1, title:'आला क्षण गेला क्षण', type:'कविता', emoji:'⏰',
+  skill:'Life skill',
+  gradient:'linear-gradient(135deg,#FF6B6B,#FF8E53)',
+  poet:'(कवी अज्ञात)',
+  poem:[
+    'गडबड घाई जगात चाले,',
+    'आळस डुलक्या देतो; पण',
+    'गंभीरपणे घडयाळ बोले –',
+    '\'आला क्षण – गेला क्षण!\'',
+    '',
+    'घडयाळास या घाई नाही',
+    'विसावाही तो नाही; पण',
+    'त्याचे म्हणणे ध्यानी घेई –',
+    '\'आला क्षण – गेला क्षण!\'',
+    '',
+    'कर्तव्या जे तत्पर त्यांचे',
+    'दृढ नियमित व्हावयास मन,',
+    'घडयाळ बोले अपुल्या वाचे –',
+    '\'आला क्षण – गेला क्षण!\''
+  ],
+  summary:'ही कविता वेळाचे महत्त्व सांगते. घड्याळ कधीही थांबत नाही. वेळ एकदा गेला की परत येत नाही. म्हणून आळस सोडून मेहनतीने कर्तव्य करावे.',
+  words:[
+    {mr:'जग',en:'world / विश्व'},{mr:'विसावा',en:'rest / विश्रांती'},
+    {mr:'तत्पर',en:'ready / तयार'},{mr:'मित',en:'less / कमी'},
+    {mr:'आळस',en:'laziness / सुस्ती'},{mr:'घडयाळ',en:'watch/clock / घटिका'},
+    {mr:'डुलकी',en:'nap / छोटीशी झोप'},{mr:'विमुख',en:'ignore / टाळणारा'},
+    {mr:'रव',en:'sound / आवाज'},{mr:'गंभीरपणे',en:'seriousness / विवेकाने'},
+    {mr:'दृढ',en:'firm / strong'},{mr:'कर्तव्य',en:'duty / जबाबदारी'}
+  ],
+  questions:[
+    {q:'आळस काय देतो?',en:'What does laziness give?',a:'आळस डुलक्या देतो. (आळशी माणसाला झोप येते.)'},
+    {q:'गडबड घाई कोठे चालते?',en:'Where does the hustle happen?',a:'गडबड घाई जगात चालते.'},
+    {q:'घडयाळ गंभीरपणे काय बोलते?',en:'What does the clock say?',a:'घडयाळ गंभीरपणे बोलते – \'आला क्षण – गेला क्षण!\''},
+    {q:'कोणाचे मन दृढ होते?',en:'Whose mind becomes firm?',a:'कर्तव्याला तत्पर असणाऱ्यांचे मन दृढ होते.'},
+    {q:'घडयाळास विसावा असतो का?',en:'Does the clock rest?',a:'नाही. घडयाळास विसावाही नसतो.'}
+  ],
+  brief:'या कवितेत कवीने काय सांगितले आहे ते तुमच्या शब्दांत लिहा.',
+  briefAnswer:'या कवितेत कवीने सांगितले आहे की वेळ फार मौल्यवान आहे. घड्याळ कधीही थांबत नाही. आळस सोडून मेहनतीने कर्तव्य करावे. प्रत्येक क्षणाचा सदुपयोग करावा.',
+  names:[
+    {q:'डुलक्या देणारा –',a:'आळस'},
+    {q:'घाई व विसावा नसणारे –',a:'घडयाळ'},
+    {q:'आपल्याशीच गाणारे –',a:'घडयाळ'},
+    {q:'लवाजम्याचे –',a:'घडयाळाचे ठोके'}
+  ],
+  completeLine:[
+    {start:'घडयाळास',end:'...............................................क्षण!'},
+    {start:'घडयाळास या',end:'...............................................क्षण!'}
+  ],
+  bhasha:[
+    {q:'विरुद्धार्थी जोड्या जुळवा:',pairs:[['लक्ष','दुर्लक्ष'],['आळस','उत्साह'],['आला','गेला'],['नियमित','अनियमित'],['सावध','बेसावध'],['घाई','सावकाश'],['विमुख','सन्मुख']]},
+    {q:'लिंग बदला:',gender:[['हत्ती','हत्तीण'],['कवी','कवयित्री']]},
+    {q:'वचन बदला:',vachan:[['डुलक्या','डुलकी'],['क्षण','क्षण'],['घडयाळ','घडयाळे'],['हत्ती','हत्ती']]},
+    {q:'अशुद्ध शब्द शुद्ध करून लिहा:',shuddha:[['घाडयाळ','घडयाळ'],['गंभिरं','गंभीर'],['नीयमीत','नियमित'],['वीमूख','विमुख'],['कर्तव्य','कर्तव्य']]}
+  ],
+  mcq:[
+    {q:'या कवितेत कोण बोलत आहे?',opts:['घड्याळ','आळस','जग','डुलकी'],ans:0},
+    {q:'"आला क्षण गेला क्षण" याचा अर्थ?',opts:['वेळ थांबतो','वेळ निघून जातो','वेळ परत येतो','वेळ मिळतो'],ans:1},
+    {q:'घड्याळास काय नसतो?',opts:['आवाज','वेळ','विसावा','रव'],ans:2},
+    {q:'कर्तव्यात तत्पर कोण असतात?',opts:['आळशी लोक','मेहनती लोक','डुलक्या देणारे','सगळे'],ans:1}
+  ]
+},
+{
+  id:2, title:'चातुर्य', type:'गद्य (कथा)', emoji:'🧠',
+  skill:'Life skill',
+  gradient:'linear-gradient(135deg,#4776E6,#8E54E9)',
+  keyWords:'हुशार, तक्रार, वर्तणूक, सल्ला, पश्चाताप, निकाल',
+  story:`एका गावात एक धनाढ्य माणूस होता. त्याचा अंत:काळ जवळ आला होता. त्याने आपल्या तीन मुलांना जवळ बोलावले आणि सांगितले, "हे पहा मुलांनो, आता मी म्हातारा झालोय. माझी प्रकृतीही ठीक नसते. त्यामुळे मी केव्हा मरेन हे सांगता येणार नाही. आयुष्यभर मी तुम्हाला मेहनतीच्या आणि हुशारीच्या गोष्टी शिकून घ्यायला सांगत होतो; पण तुम्ही तुमचा वेळ आळसात, मौजमजेत घालवला. आता माझा अंतकाळ जवळ आला आहे. आता कदाचित तुमचे डोळे उघडतील. माझ्या या अमाप संपत्तीमुळे, चोर, दरोडेखोर, भामटे तुमच्यामागे लागतील. माझ्या शेतात खोल जमिनीत मी एक मोठा खजिना लपवला आहे." एवढे सांगून त्यांनी शेवटचा श्वास घेतला.
+
+त्याच्या मुलांनी वडिलांचे अर्धवट ऐकले आणि लगेचच देवळात जाऊन मंदिराचा घुमट तोडून टाकला; पण त्यांना काहीही सापडले नाही. ते डोके धरून बसले. त्यांनी मंदिराचा घुमट पुन्हा बसवला.
+
+काही महिन्यांनंतर धनाढ्य व्यक्तीचा मित्र त्यांच्या गावात आला. मित्राच्या मुलांना भेटण्यासाठी तो त्यांच्या घरी गेला. त्या अडाणी मुलांना पाहून चिंतित झाला. त्यांनी वडिलांच्या मित्राला सारी हकिकत सांगितली. धनाढ्याच्या मुलांच्या मूर्खपणाच्या गोष्टी ऐकून धनाढ्याचा मित्र खूप दु:खी झाला. त्याने विचारले, "तुम्हाला वडिलांनी शेवटी संपत्तीविषयी काय सांगितले?" मोठा मुलगा म्हणाला, "वडील म्हणत होते की बारा वाजता घुमटात हो-हो असंच काहीसं म्हणाले ते."
+
+मित्राला आपल्या मित्राच्या म्हणण्याचा अर्थ कळला. त्याच्या मित्राकडे बेसुमार संपत्ती होती आणि घराजवळच ती लपवली असणार हे त्याने ओळखले. दोक्याला ताण दिल्यावर त्याला वाटले की दुपारी बारा वाजता जेथे घुमटाची सावली पडत असेल तिथेच त्याच्या मित्राने संपत्ती दडवून ठेवली असावी. तो हुशार माणूस म्हणाला, "ठीक आहे, उद्या तुम्हाला तुमची संपत्ती मिळून जाईल."
+
+मुले दुसऱ्या दिवसाची आतुरतेने वाट पाहत होती. दुसऱ्या दिवशी दुपारी बारा वाजता जिथे घुमटाची सावली पडली होती तिथे त्याने मुलांना खणायला सांगितले. खूप खणल्यानंतर खरोखरच खजिना तिथे सापडला. मित्र म्हणाला, "प्रत्येक कामासाठी अक्कल वापरावी लागते. तुमच्या वडिलांनी मुद्दामच तुम्हाला चकवले होते. तुम्ही डोके लढवून खजिना शोधावा असे त्यांना वाटत होते."
+
+मुलांना आपली चूक लक्षात आली. ते आता हुशारीने काम करू लागले.`,
+  summary:'एका धनाढ्य माणसाने मरताना मुलांना खजिन्याचा संकेत दिला. मित्राच्या मदतीने मुलांना खजिना सापडला. प्रत्येक कामासाठी अक्कल वापरावी लागते हा संदेश मिळाला.',
+  words:[
+    {mr:'धनाढ्य',en:'wealthy / श्रीमंत'},{mr:'अंत:काळ',en:'time of death / मृत्यूची वेळ'},
+    {mr:'प्रकृती',en:'health / तब्येत'},{mr:'खजिना',en:'treasure / संपत्ती'},
+    {mr:'म्हातारा',en:'old / वृद्ध'},{mr:'संपत्ती',en:'wealth / धन'},
+    {mr:'मेहनत',en:'hard work / परिश्रम'},{mr:'मित्र',en:'friend / सखा'}
+  ],
+  questions:[
+    {q:'कोणाचा अंत:काळ जवळ आला होता?',en:'Whose end time had come?',a:'धनाढ्य माणसाचा अंत:काळ जवळ आला होता.'},
+    {q:'वडिलांच्या मित्राला का दु:खी झाले?',en:'Why did the father\'s friend become sad?',a:'धनाढ्याच्या मुलांच्या मूर्खपणाच्या गोष्टी ऐकून वडिलांचा मित्र खूप दु:खी झाला.'},
+    {q:'वडिलांच्या मित्राने काय ओळखले?',en:'What did the father\'s friend understand?',a:'दुपारी बारा वाजता घुमटाची सावली जेथे पडेल तेथेच संपत्ती लपवली असावी हे त्याने ओळखले.'},
+    {q:'वडिलांच्या मित्राने मुलांना कुठे खणायला सांगितले?',en:'Where did the friend ask them to dig?',a:'दुपारी बारा वाजता जेथे घुमटाची सावली पडेल तेथे खणायला सांगितले.'},
+    {q:'वडिलांनी मुलांना का चकवले?',en:'Why did the father trick his sons?',a:'मुलांनी डोके लढवून खजिना शोधावा, हुशारीने काम करावे यासाठी वडिलांनी त्यांना चकवले.'}
+  ],
+  brief:'धनाढ्याचे मुलांना काय सांगितले?',
+  briefAnswer:'धनाढ्याने मुलांना सांगितले की त्याच्या शेतात खोल जमिनीत मोठा खजिना लपवला आहे आणि चोर-दरोडेखोरांपासून सावध राहा.',
+  bhasha:[
+    {q:'खालील शब्द शुद्ध करून लिहा:',shuddha:[['धनाड्य','धनाढ्य'],['ठिक','ठीक'],['कठिन','कठीण'],['घूमट','घुमट'],['दूपारि','दुपारी'],['मित्र','मित्र']]},
+    {q:'लिंग बदला:',gender:[['म्हातारा','म्हातारी'],['मित्र','मैत्रीण'],['मुलगा','मुलगी'],['वडील','आई']]}
+  ],
+  mcq:[
+    {q:'धनाढ्य माणसाला किती मुले होती?',opts:['एक','दोन','तीन','चार'],ans:2},
+    {q:'खजिना कोठे लपवला होता?',opts:['घरात','शेतात','देवळात','नदीत'],ans:1},
+    {q:'मित्राने खजिना कसा शोधला?',opts:['नशिबाने','घुमटाच्या सावलीने','चोरून','अंदाजाने'],ans:1},
+    {q:'मुलांना कोणती चूक कळली?',opts:['डोके न लढवणे','खोदणे','सांगणे','मित्राला बोलवणे'],ans:0}
+  ]
+},
+{
+  id:3, title:'झेंडा अमुचा', type:'कविता', emoji:'🇮🇳',
+  skill:'Spirit of India',
+  gradient:'linear-gradient(135deg,#FF9933,#138808)',
+  poet:'—वि.म. कुलकर्णी',
+  poem:[
+    'झेंडा अमुचा प्रिय देशाचा, फडकत वरी महान',
+    'करितो आम्ही प्रणाम याला, करितो आम्ही प्रणाम ।।धृ।।',
+    '',
+    'लढले गांधी याच्याकरिता, टिळक, नेहरू लढली जनता',
+    'समरधुरंधर वीर खरोखर, अर्पुनि गेले प्राण ।।१।।',
+    '',
+    'भारतमाता आमची माता, आम्ही गातो या जयगीता,',
+    'हिमालयाच्या उंच शिरावर, फडकत राही निशाण ।।२।।',
+    '',
+    'गगनावरी आणि सागरतिरी सळसळ करिती लाटा लहरी',
+    'जय भारत जय, जय भारत जय, गाता ती जयगान ।।३।।'
+  ],
+  summary:'ही कविता भारताच्या राष्ट्रध्वजाला प्रणाम करते. गांधी, टिळक, नेहरू यांनी देशासाठी लढले. भारतमाता आमची माता आहे आणि तिरंगा सदा फडकत राहो असे सांगते.',
+  words:[
+    {mr:'झेंडा',en:'flag / ध्वज'},{mr:'प्रणाम',en:'salute / नमस्कार'},
+    {mr:'महान',en:'great / थोर'},{mr:'गगन',en:'sky / आकाश'},
+    {mr:'समर',en:'battle / युद्ध'},{mr:'प्राण',en:'life / जीव'},
+    {mr:'लाटा',en:'waves / लहरी'},{mr:'वीर',en:'warrior / शूर'},
+    {mr:'निशाण',en:'flag/mark'},{mr:'जयगान',en:'victory song'}
+  ],
+  questions:[
+    {q:'भारताच्या स्वातंत्र्यासाठी कोण कोण लढले?',en:'Who fought for India\'s freedom?',a:'गांधी, टिळक, नेहरू आणि लढली जनता यांनी भारताच्या स्वातंत्र्यासाठी लढले.'},
+    {q:'शूरवीरांनी देशासाठी काय अर्पण केले?',en:'What did the brave warriors sacrifice?',a:'शूरवीरांनी देशासाठी आपले प्राण अर्पण केले.'},
+    {q:'भारताचा झेंडा कोठे फडकत राही असे कवींना वाटते?',en:'Where does the poet want the flag to fly?',a:'हिमालयाच्या उंच शिरावर भारताचा झेंडा फडकत राही असे कवींना वाटते.'},
+    {q:'आपल्या राष्ट्रध्वजातील रंगांची नावे लिहा.',en:'Write the colours of our national flag.',a:'आपल्या राष्ट्रध्वजात भगवा, पांढरा आणि हिरवा असे तीन रंग आहेत.'}
+  ],
+  bhasha:[
+    {q:'खालील शब्दांचे वचन बदला:',vachan:[['झेंडा','झेंडे'],['देश','देश'],['शिखर','शिखरे'],['लाट','लाटा'],['लहर','लहरी']]}
+  ],
+  mcq:[
+    {q:'तिरंग्यात किती रंग आहेत?',opts:['दोन','तीन','चार','पाच'],ans:1},
+    {q:'कोणी प्राण अर्पण केले?',opts:['शत्रूंनी','समरधुरंधर वीरांनी','कवींनी','मुलांनी'],ans:1},
+    {q:'भारताचा ध्वज कोठे फडकतो?',opts:['समुद्रात','हिमालयाच्या शिरावर','जंगलात','घरात'],ans:1},
+    {q:'या कवितेचे कवी कोण?',opts:['तुकाराम','वि.म. कुलकर्णी','ज्ञानेश्वर','नामदेव'],ans:1}
+  ]
+},
+{
+  id:4, title:'गुरुपौर्णिमा', type:'गद्य', emoji:'🙏',
+  skill:'Value for life',
+  gradient:'linear-gradient(135deg,#f7971e,#ffd200)',
+  keyWords:'देऊळ, आश्रम, वचन, कमंडलु, धन',
+  story:`आषाढ पौर्णिमा म्हणजे गुरुपौर्णिमा. गुरुपौर्णिमा हा गुरुपूजनाचा दिवस. ह्या दिवशी मठात, देवळात, आश्रमात, शाळेत, महाविद्यालयात, गुरुकुलात गुरूंचे पूजन केले जाते. आपल्या जीवनाला आकार देणाऱ्या गुरूबद्दल कृतज्ञता व्यक्त करण्याचा हा दिवस.
+
+आपल्या भारतीय संस्कृतीमध्ये देवदेवता यांना जितके महत्त्व आहे तितकेच महत्त्व गुरू आणि सद्गुरू यांना आहे. मानवी जीवनातल्या जडणघडणीमध्ये गुरूंचे स्थान हे अनन्यसाधारण आहे. गुरूंमुळे आपल्या जीवनाला आकार मिळतो.
+
+नवजात जन्मलेल्या बालकाची प्रथम गुरू माता असते. बाळ चालायला, बोलायला लागले की त्याच्यावर संस्कार घडवतो तो पिता. शालेय जीवनात ज्ञान, कला, विज्ञान ह्यांचे जे आपल्याला धडे देतात ते शिक्षक-शिक्षिका. आपण कोण आहोत, आपल्या जन्माचे कारण काय आहे याचे ज्ञान आपल्याला गुरूमुळे मिळते.
+
+याज्ञवल्क्य-जनक, सांदिपनी-कृष्ण-सुदामा, विश्वामित्र-राम-लक्ष्मण, परशुराम-कर्ण, द्रोणाचार्य-अर्जुन अशी गुरुशिष्य परंपरा आहे.
+
+भगवान श्रीकृष्णांनी गुरूच्या घरी लाकडे वाहिली. संत ज्ञानेश्वरांनी वडीलबंधू निवृत्तिनाथ यांना आपले गुरू मानले तर संत नामदेव साक्षात विट्ठलाशी भाष्य करीत असत. त्या नामदेवांचे गुरू हे विसोबा खेचर. भारतीय संस्कृतीत गुरुला नेहमीच पूजनीय मानले आहे.
+
+ज्यांनी महाभारत, पुराणे लिहिली त्या व्यासमुनींना आपण वंदन करतो. त्यांच्यासारखे श्रेष्ठ गुरू-आचार्य अद्याप झाले नाही. व्यासांना शास्त्रदेवाप्रमाणे मानले आहे. महर्षी व्यास हे भारतीय संस्कृतीचे शिल्पकार आहेत.
+
+"गुरुब्रह्मा गुरुर्विष्णु, गुरुर्देवो महेश्वर:।
+गुरु: साक्षात् परब्रह्म तस्मै श्री गुरवे नम:।।"`,
+  summary:'गुरुपौर्णिमा आषाढ महिन्यात साजरी होते. गुरू म्हणजे अंधारातून प्रकाशाकडे नेणारा. महर्षी व्यास सर्व गुरूंचे गुरू मानले जातात. गुरुशिष्य परंपरा हे भारतीय संस्कृतीचे वैशिष्ट्य आहे.',
+  words:[
+    {mr:'देऊळ',en:'temple / मंदिर'},{mr:'प्रथम',en:'first / पहिला'},
+    {mr:'पूजनीय',en:'respectable / वंदनीय'},{mr:'वंदन',en:'salute / नमस्कार'},
+    {mr:'कृतज्ञता',en:'gratitude / आभार'},{mr:'शिल्पकार',en:'architect/sculptor'},
+    {mr:'अनन्यसाधारण',en:'extraordinary / अपूर्व'},{mr:'संस्कार',en:'values/impressions'}
+  ],
+  questions:[
+    {q:'गुरुपौर्णिमा कोणत्या महिन्यात साजरी करतात?',en:'In which month is Guru Pournima celebrated?',a:'गुरुपौर्णिमा आषाढ महिन्यात साजरी करतात.'},
+    {q:'भारतीय संस्कृतीत कशाला महत्त्व आहे?',en:'What has importance in Indian culture?',a:'भारतीय संस्कृतीत देवदेवता यांना जितके महत्त्व आहे तितकेच महत्त्व गुरू आणि सद्गुरू यांना आहे.'},
+    {q:'नवजात बालकाची प्रथम गुरू कोण?',en:'Who is the first guru of a newborn?',a:'नवजात जन्मलेल्या बालकाची प्रथम गुरू माता असते.'},
+    {q:'गुरूच्या घरी लाकडे कोणी वाहिली?',en:'Who carried wood at the guru\'s home?',a:'भगवान श्रीकृष्णांनी गुरूच्या घरी लाकडे वाहिली.'},
+    {q:'संत ज्ञानेश्वरांनी कोणाला आपले गुरू मानले?',en:'Who did Sant Dnyaneshwar consider as guru?',a:'संत ज्ञानेश्वरांनी वडीलबंधू निवृत्तिनाथ यांना आपले गुरू मानले.'}
+  ],
+  brief:'तुम्ही \'गुरुपौर्णिमा\' हा दिवस शाळेत कसा साजरा करता? याविषयी माहिती लिहा.',
+  briefAnswer:'आम्ही शाळेत गुरुपौर्णिमेच्या दिवशी सर्व शिक्षकांचे पूजन करतो. त्यांना फुले अर्पण करतो. कार्यक्रम होतो. शिक्षकांचे आभार मानतो.',
+  fillBlanks:[
+    {sentence:'________ पौर्णिमा म्हणजे गुरुपौर्णिमा.',ans:'आषाढ'},
+    {sentence:'गुरुकुलात ________ पूजन केले जाते.',ans:'गुरूंचे'},
+    {sentence:'या भावनेत एक ________ वाटते.',ans:'कृतज्ञता'}
+  ],
+  matchGuru:[
+    {shishya:'जनक',guru:'याज्ञवल्क्य'},
+    {shishya:'कृष्ण, सुदामा',guru:'सांदिपनी'},
+    {shishya:'राम, लक्ष्मण',guru:'विश्वामित्र'},
+    {shishya:'कर्ण',guru:'परशुराम'},
+    {shishya:'अर्जुन',guru:'द्रोणाचार्य'}
+  ],
+  mcq:[
+    {q:'गुरुपौर्णिमा कोणत्या महिन्यात येते?',opts:['श्रावण','आषाढ','कार्तिक','माघ'],ans:1},
+    {q:'महर्षी व्यास यांना कोण मानतात?',opts:['शत्रू','सर्व गुरूंचे गुरू','विद्यार्थी','सामान्य माणूस'],ans:1},
+    {q:'श्रीकृष्णांनी गुरूसाठी काय केले?',opts:['पाणी आणले','लाकडे वाहिली','फुले आणली','जेवण बनवले'],ans:1},
+    {q:'गुरुपौर्णिमेला दुसरे काय म्हणतात?',opts:['शिक्षक दिन','व्यासपौर्णिमा','संस्कृती दिन','शाळा दिन'],ans:1}
+  ]
+},
+{
+  id:5, title:'सरीवर सरी', type:'कविता', emoji:'🌧️',
+  skill:'Art integration',
+  gradient:'linear-gradient(135deg,#36D1DC,#5B86E5)',
+  poem:[
+    'झिम झिम सरी आल्या',
+    'सोसाटला वारा.....',
+    'फिका फिका झाला',
+    'दिवसाचा तारा',
+    '',
+    'झिम झिम सरी आल्या,',
+    'रान झाले चिंब.....',
+    'फुटोनी आले दगडांना',
+    'आनंदाचे कोंब,',
+    '',
+    'झिम झिम सरी आल्या,',
+    'नादावले पाणी.....',
+    'गाऊ लागले स्वत:शीच',
+    'गिरक्यांची गाणी',
+    '',
+    'झिम झिम सरी आल्या,',
+    'पोरे झाली दंग.....',
+    'मनी इंद्रधनुष्याचे',
+    'झळकती रंग',
+    '',
+    'झिम झिम सरी आल्या',
+    'झिम झिम सरी आल्या',
+    'झिम झिम सरी आल्या'
+  ],
+  summary:'ही कविता पावसाचे सुंदर वर्णन करते. पाऊस आल्यावर वारा सुटतो, रान चिंब होते, दगडांना कोंब फुटतात, पाणी नादावते आणि मुले आनंदाने रंगाच्या स्वप्नात दंग होतात.',
+  words:[
+    {mr:'वारा',en:'wind / पवन'},{mr:'दिवस',en:'day / दिन'},
+    {mr:'दगड',en:'stone / पाषाण'},{mr:'आनंद',en:'happy / हर्ष'},
+    {mr:'रान',en:'forest / जंगल'},{mr:'तारा',en:'star / चांदणी'},
+    {mr:'पाणी',en:'water / जल'},{mr:'गाणी',en:'song / गीत'},
+    {mr:'सोसाटणे',en:'furious wind / जोरात वारा'}
+  ],
+  questions:[
+    {q:'सोसाटला काय आला?',en:'What came furiously?',a:'सोसाटला वारा आला.'},
+    {q:'सरी कशा आल्या?',en:'How did the showers come?',a:'सरी झिम झिम करत आल्या.'},
+    {q:'रान कसे झाले?',en:'How did the forest become?',a:'रान चिंब झाले.'},
+    {q:'मनी काय झळकते?',en:'What sparkles in the mind?',a:'मनी इंद्रधनुष्याचे रंग झळकतात.'},
+    {q:'दंग कोण झाले?',en:'Who became engrossed?',a:'पोरे (मुले) दंग झाली.'},
+    {q:'पावसाचे वर्णन कवीने कसे केले आहे?',en:'How has the poet described rain?',a:'कवीने पावसाचे सुंदर वर्णन केले आहे. झिम झिम सरी, सोसाटणारा वारा, चिंब रान, दगडांना कोंब, पाण्याची गाणी आणि इंद्रधनुष्याचे रंग असे चित्रण केले आहे.'}
+  ],
+  bhasha:[
+    {q:'खालील शब्द शुद्ध करून लिहा:',shuddha:[['सरि','सरी'],['झलकति','झळकती'],['चिंभ','चिंब'],['रंग','रंग']]},
+    {q:'विरुद्धार्थी शब्द लिहा:',opposites:[['दिवस','रात्र'],['आनंद','दुःख']]}
+  ],
+  mcq:[
+    {q:'"झिम झिम" हा कशाचा आवाज आहे?',opts:['वाऱ्याचा','पावसाचा','मेघाचा','पाण्याचा'],ans:1},
+    {q:'दगडांना काय फुटले?',opts:['फुले','कोंब','पाने','फळे'],ans:1},
+    {q:'मुले कशाने दंग झाली?',opts:['खेळाने','इंद्रधनुष्याच्या रंगाने','गाण्याने','जेवणाने'],ans:1},
+    {q:'या कवितेत पाऊस कसा आहे?',opts:['भयंकर','सुंदर आणि आनंददायी','दुःखी','थंड'],ans:1}
+  ]
+},
+{
+  id:6, title:'मित्राची मदत', type:'गद्य (कथा)', emoji:'🤝',
+  skill:'Value for life',
+  gradient:'linear-gradient(135deg,#11998e,#38ef7d)',
+  keyWords:'हुशार, तक्रार, वर्तणूक, सल्ला, पश्चाताप, निकाल',
+  story:`शहरातील एका नावाजलेल्या शाळेत मोहन नावाचा हुशार मुलगा शिकत होता. त्याचे आईवडील दोघेही डॉक्टर होते. त्यामुळे पैशाची कमतरता नव्हती. मोहनला त्याच्या श्रीमंतीचा खूप गर्व होता. तो कोणालाही मदत करत नसे.
+
+एक दिवस बाई एका नवीन विद्यार्थ्याला वर्गात घेऊन आल्या. त्याचे नाव सुनील होते. नुकतीच सुनीलच्या वडिलांची बदली त्या शहरात झाली होती. बाईंनी मोहनला सुनीलची मदत करायला सांगितले व त्या निघून गेल्या. मात्र वर्गात मोहनने सुनीलची मदत केली नाही. यासंबंधी सुनीलनेही बाईकडे तक्रार केली नाही. त्याने लवकरच आपल्या चांगल्या वर्तणुकीने सगळ्यांना आपले मित्र बनवले. वर्गातील सर्व मुले त्याला मदत करू लागली.
+
+वार्षिक परीक्षा जवळ आली होती. सर्व मुले खूप अभ्यास करत होती. सर्वांना वाटत होते की नेहमीप्रमाणे मोहनच वर्गात प्रथम येईल. पण हे काय! परीक्षेच्या काही दिवस अगोदरच मोहन खूप आजारी पडला. डॉक्टरांनी त्याला विश्रांती घेण्याचा सल्ला दिला.
+
+मोहनने वर्गातील इतर मित्रांना मदत करण्याची विनंती केली. पण कोणीही त्याला मदत करायला तयार नव्हते. सुनीलला हे कळताच त्याने मोहनला मदत करण्याचा निर्णय घेतला व तो मोहनच्या घरी गेला. सुनीलला पाहून मोहनला खूप आश्चर्य वाटले. मोहनला तो दिवस आठवला ज्या दिवशी त्याने सुनीलला मदत केली नव्हती. त्याला खूप पश्चाताप झाला. मोहन आणि सुनीलने एकत्र अभ्यास करून सर्व विषयांची तयारी केली. हळूहळू मोहनला बरे वाटले. परीक्षा सुरू झाली.
+
+मोहन व सुनील दोघांनाही सगळे पेपर चांगले गेले. निकालाचा दिवस होता. निकाल पाहून सगळ्यांनाच आश्चर्य वाटले. मोहन व सुनील दोघेही ९६% गुण मिळवून वर्गात पहिले आले होते. मोहनने सुनीलचे आभार मानले तसेच त्याच्या कृत्याची क्षमाही मागितली. मोहनला कळून चुकले की दुसऱ्यांची मदत केल्याने आपला फायदाच होतो.`,
+  summary:'मोहन हुशार पण गर्विष्ठ होता. सुनील नवीन मुलगा होता. मोहन आजारी पडल्यावर सुनीलने त्याला मदत केली. दोघे वर्गात पहिले आले. दुसऱ्यांची मदत केल्याने आपला फायदाच होतो.',
+  words:[
+    {mr:'नावाजलेली',en:'famous / प्रसिद्ध'},{mr:'हुशार',en:'clever / बुद्धिमान'},
+    {mr:'गर्व',en:'pride / अभिमान'},{mr:'वर्तणूक',en:'behaviour / वागणूक'},
+    {mr:'विश्रांती',en:'rest / आराम'},{mr:'आश्चर्य',en:'surprise / अचंबा'},
+    {mr:'पश्चाताप',en:'regret / दिलगिरी'},{mr:'आभार',en:'thanks / धन्यवाद'},
+    {mr:'फायदा',en:'advantage / लाभ'}
+  ],
+  questions:[
+    {q:'मोहनला कशाचा गर्व होता?',en:'What was Mohan proud of?',a:'मोहनला त्याच्या श्रीमंतीचा (आईवडील डॉक्टर असल्याचा) खूप गर्व होता.'},
+    {q:'सुनीलला कोणी मदत केली?',en:'Who helped Sunil?',a:'वर्गातील सर्व मुलांनी सुनीलला मदत केली.'},
+    {q:'आजारी पडल्यावर मोहनची मदत कोणी व कशी केली?',en:'Who helped Mohan when he fell ill?',a:'सुनीलने मोहनची मदत केली. तो मोहनच्या घरी गेला आणि त्याच्याबरोबर एकत्र अभ्यास करून सर्व विषयांची तयारी केली.'},
+    {q:'वार्षिक परीक्षेचा निकाल लागल्यावर सर्वांना आश्चर्य का वाटले?',en:'Why was everyone surprised at the result?',a:'मोहन व सुनील दोघेही ९६% गुण मिळवून वर्गात पहिले आले. दोघे एकत्र पहिले आले म्हणून आश्चर्य वाटले.'}
+  ],
+  fillBlanks:[
+    {sentence:'शहरातील एका ________ शाळेत मोहन नावाचा हुशार मुलगा शिकत होता.',ans:'नावाजलेल्या'},
+    {sentence:'सुनीलच्या वडिलांची ________ त्या शहरात झाली होती.',ans:'बदली'},
+    {sentence:'सुनीलने बाईकडे ________ केली नाही.',ans:'तक्रार'},
+    {sentence:'________ परीक्षा जवळ आली होती.',ans:'वार्षिक'},
+    {sentence:'मोहन खूप ________ पडला.',ans:'आजारी'},
+    {sentence:'मोहनने सुनीलचे ________ मानले.',ans:'आभार'},
+    {sentence:'दुसऱ्यांची मदत केल्याने आपला ________ होतो.',ans:'फायदाच'}
+  ],
+  mcq:[
+    {q:'मोहनचे आईवडील काय होते?',opts:['शिक्षक','डॉक्टर','इंजिनिअर','वकील'],ans:1},
+    {q:'मोहन आजारी असताना कोणी मदत केली?',opts:['बाईंनी','वर्गातील मुलांनी','सुनीलने','आईने'],ans:2},
+    {q:'मोहन आणि सुनील किती % गुण मिळवून पहिले आले?',opts:['९०%','९४%','९६%','१००%'],ans:2},
+    {q:'मोहनला काय कळून चुकले?',opts:['अभ्यास महत्त्वाचा','दुसऱ्यांची मदत केल्याने फायदाच होतो','पैसा महत्त्वाचा','गर्व करावा'],ans:1}
+  ]
+},
+{
+  id:7, title:'आईची शिकवण', type:'गद्य', emoji:'💝',
+  skill:'Values for life',
+  gradient:'linear-gradient(135deg,#E91E8C,#FF6B6B)',
+  keyWords:'झाडांना, बघून, सांगतलं, हळूच, खरखरीत',
+  story:`सात वर्षांच्या अजयला स्वच्छतेची फार आवड होती. पायाला थोडीही माती लागू नये म्हणून तो नेहमी पायात मोजे व बूट घालूनच वावरायचा. नेहमी स्वच्छ कपडे घालायचा. अंगावर पाणी उडू नये म्हणून तो कधी झाडांना पाणी घालायचा नाही. हाताला माती लागेल म्हणून रोपट्याला आळे करायचा नाही.
+
+अजयची आई गोठ्यातल्या गाई-वासरांशी, बागेतल्या फुलझाडांशी बोलायची. गाय तिला बघून हंबरायची तर फुले-झाडे तिला बघताच डोलायची. स्वयंपाकघरातील भांड्यांशीही ती बोलायची. अजयला वाटले आपणही आईप्रमाणे सर्वांशी बोलावे. तो दुपारी हळूच गोठ्यात गेला व उभा राहिला; पण गाय हंबरली नाही की वासरू बागडले नाही. बागेतही अजयकडे बघून फुले हसली नाहीत.
+
+अजय रडवेला होऊन आईकडे गेला. त्याने आईला सगळं सांगितलं. आई त्याला म्हणाली, "तू कधी गाईला चारा-पाणी दिलं नाहीस, कधी गोठा साफ केला नाहीस. फुलझाडांनाही कधी पाणी घातलं नाहीस, पाणी प्यायचं भांडं कधी घासलं-पुसलं नाहीस. म्हणून ती तुझ्याशी हसली व बोलली नाहीत."
+
+या सगळ्या गोष्टी केल्या तर कपडे खराब होतील, अंग खराब होईल, हात खरखरीत होतील असं अजयला वाटायचं. त्यावर आईने त्याला सांगितलं की हात खरखरीत झाले तरी काम केलंच पाहिजे. "पुस्तक खराब होईल म्हणून ते न वाचता तू ठेवतोस का? नवीन शर्ट खराब होऊ नये म्हणून कपाटातच ठेवतोस का?" असं आईने त्याला विचारलं. अंग आणि कपडे मळले तरी परत धुता येतात. तू चारापाणी केलंस तर गाय हंबरेल, फुलं हसतील, झाडांना पाणी घातलंस तर फुलं हसतील. हे अजयला पटले व तो काम करण्यासाठी पळाला.`,
+  summary:'अजयला स्वच्छतेची आवड होती पण काम करणे टाळत असे. आईने त्याला सांगितले की काम केल्याशिवाय प्रेम मिळत नाही. हात खरखरीत झाले तरी काम केलेच पाहिजे.',
+  words:[
+    {mr:'रोपटे',en:'sapling / छोटे झाड'},{mr:'गोठा',en:'cowshed / गायींचा निवास'},
+    {mr:'खरखरीत',en:'rough / खरखरे'},{mr:'आळे',en:'pit around plant for water'},
+    {mr:'हंबरणे',en:'to moo / गायीचा आवाज'},{mr:'बागडणे',en:'to frolic / खेळणे'}
+  ],
+  questions:[
+    {q:'अजयला कशाची आवड होती?',en:'What did Ajay love?',a:'अजयला स्वच्छतेची फार आवड होती.'},
+    {q:'अजय नेहमी कसा वावरत असे?',en:'How did Ajay always move around?',a:'अजय नेहमी पायात मोजे व बूट घालून, स्वच्छ कपडे घालून वावरत असे.'},
+    {q:'अजय झाडांना पाणी का घालत नसे?',en:'Why did Ajay not water the plants?',a:'अंगावर पाणी उडू नये म्हणून तो झाडांना पाणी घालत नसे.'},
+    {q:'आई येताच फुले-झाडे काय करायची?',en:'What did plants do when mother came?',a:'आई येताच फुले-झाडे डोलायची.'},
+    {q:'अजयला पाहून गाय का हंबरली नाही?',en:'Why did the cow not moo when Ajay came?',a:'अजयने कधी गाईला चारा-पाणी दिले नव्हते, गोठा साफ केला नव्हता म्हणून गाय हंबरली नाही.'}
+  ],
+  fillBlanks:[
+    {sentence:'अजयला ________ फार आवड होती.',ans:'स्वच्छतेची'},
+    {sentence:'तो दुपारी हळूच ________ गेला.',ans:'गोठ्यात'},
+    {sentence:'गोठा ________ केला नाहीस.',ans:'साफ'},
+    {sentence:'कपडे ________ तरी परत धुता येतात.',ans:'मळले'}
+  ],
+  mcq:[
+    {q:'अजयला कशाची आवड होती?',opts:['खेळाची','स्वच्छतेची','खाण्याची','गाण्याची'],ans:1},
+    {q:'अजयची आई कोणाशी बोलत असे?',opts:['शेजाऱ्यांशी','गाई-झाडे-भांड्यांशी','मुलांशी','देवाशी'],ans:1},
+    {q:'आईने काय सांगितले?',en:'What did mother say?',opts:['स्वच्छ राहा','काम केल्याशिवाय प्रेम मिळत नाही','शाळेत जा','अभ्यास कर'],ans:1},
+    {q:'अजय शेवटी काय करायला पळाला?',opts:['खेळायला','काम करायला','शाळेत','झोपायला'],ans:1}
+  ]
+},
+{
+  id:8, title:'कोकण भूमी', type:'कविता', emoji:'🌴',
+  skill:'Subject integration',
+  gradient:'linear-gradient(135deg,#134E5E,#71B280)',
+  poem:[
+    'माझ्या कोकण भूमीत',
+    'आंब्या, नारळ, सुपारीची झाडे',
+    'माझ्या कोकण भूमीत',
+    'लाल माती अष्टगंध',
+    'स्पर्श होता तिचा भाळी',
+    'मन, काया होती धुंद',
+    '',
+    'माझ्या कोकण भूमीत',
+    'झाडां फणस लागटले',
+    'जणु आईच्या कुशीत',
+    'गोड पिल्लू बागडले',
+    'माझ्या कोकण भूमीत',
+    'घरे कौलारू पिटुकली',
+    'पायवाट अंगण',
+    'नभी इंद्रसभा लाजली',
+    '',
+    'माझ्या कोकण भूमीत',
+    'पक्षी नाद गाणं गाती',
+    'सागराच्या किनान्यावर',
+    'शंख शिंपले किती मोती',
+    'माझ्या कोकण भूमीत',
+    'आभाळ आलं खाली',
+    'दृष्टी जाई जिथवर',
+    'निळं सफेद गं पाणी'
+  ],
+  summary:'ही कविता कोकण प्रदेशाचे सुंदर वर्णन करते. आंबे, नारळ, फणस, कौलारू घरे, सागर, शंख-शिंपले, पक्षांची गाणी — हे सगळे कोकणाला स्वर्ग बनवतात.',
+  words:[
+    {mr:'स्पर्श',en:'touch / हात लावणे'},{mr:'झाडे',en:'trees / वृक्ष'},
+    {mr:'आई',en:'mother / माता'},{mr:'नारळ',en:'coconut'},
+    {mr:'भाळ',en:'forehead / कपाळ'},{mr:'पिटुकली',en:'tiny / छोटी'},
+    {mr:'शंख',en:'conch shell'},{mr:'शिंपले',en:'oyster shell'},
+    {mr:'कौलारू',en:'tiled roof house'},{mr:'इंद्रसभा',en:'heavenly court'}
+  ],
+  questions:[
+    {q:'कोकण भूमीत कुठली झाडे आहेत?',en:'Which trees are in Konkan?',a:'कोकण भूमीत आंबे, नारळ, सुपारी आणि फणस यांची झाडे आहेत.'},
+    {q:'भाळी कशाचा स्पर्श होतो?',en:'Whose touch happens on the forehead?',a:'कोकणच्या लाल मातीचा स्पर्श भाळी होतो.'},
+    {q:'कोकण भूमीतील घरे कशी आहेत?',en:'How are the houses in Konkan?',a:'कोकण भूमीतील घरे कौलारू आणि पिटुकली (लहान) आहेत.'},
+    {q:'समुद्राच्या पाण्याचे वर्णन करा.',en:'Describe the sea water.',a:'समुद्राचे पाणी निळे व पांढरे आहे. त्यावर आभाळ खाली आल्यासारखे वाटते.'}
+  ],
+  bhasha:[
+    {q:'समानार्थी शब्द लिहा:',synonyms:[['भूमी','जमीन, माती'],['माती','मृदा'],['भाळ','कपाळ'],['पिटुकली','छोटी, लहान']]}
+  ],
+  mcq:[
+    {q:'कोकणात कोणती फळे मिळतात?',opts:['सफरचंद, द्राक्षे','आंबे, नारळ, फणस','केळी, पपई','स्ट्रॉबेरी'],ans:1},
+    {q:'कोकणातील घरे कशी आहेत?',opts:['उंच इमारती','कौलारू पिटुकली','सिमेंटची','लाकडाची'],ans:1},
+    {q:'सागराच्या किनाऱ्यावर काय आहे?',opts:['मासे','शंख शिंपले','दगड','वाळू'],ans:1},
+    {q:'या कवितेत कोकणाची माती कशी आहे?',opts:['काळी','लाल','पांढरी','पिवळी'],ans:1}
+  ]
+},
+{
+  id:9, title:'राजा आणि शुद्ध हवा', type:'गद्य (कथा)', emoji:'👑',
+  skill:'Critical thinking',
+  gradient:'linear-gradient(135deg,#8360c3,#2ebf91)',
+  keyWords:'शिकारी, निर्णय, बेशुद्ध, आश्रम, वचन, कमंडलू, धन',
+  story:`राजा राजसेन कांचनपुरावर राज्य करीत होता. त्याला शिकारीची खूप आवड होती. एक दिवस आपल्या सहकाऱ्यांसह तो शिकारीसाठी जंगलात गेला होता. संध्याकाळ झाली होती. राजाने रात्री जंगलातच राहण्याचा निर्णय घेतला. तो शिपायांना म्हणाला, "ही झाडे तोडून टाका व ही जागा स्वच्छ करा." घाबरत घाबरत एक शिपाई महाराजांना म्हणाला, "महाराज, एका रात्रीसाठी हो झाडे तोडण्याऐवजी आपण झाडावर मचाव बांधून राहू." हे ऐकून महाराज क्रोधित झाले. त्यांनी कमरेची तलवार काढली. झाडावर घाव घालताच झाडातून आवाज आला, "कृपया मला तोडू नका. मी सगळ्यांना हवा देतो. मला जर तोडले तर हवा बंद होईल." "या जंगलात एकच झाड आहे काय?" असे बोलून राजाने झाड तोडून टाकले.
+
+अचानक तिथे वावटळ निर्माण झाली. हवा बंद झाली. राजा व शिपायांना श्वास घ्यायला त्रास होऊ लागला. राजाच्या डोळ्यांतून पाणी आले व राजा बेशुद्ध पडला. शिपायांनी राजाला कसे तरी उचलले व ते महालाच्या दिशेने निघाले. रस्त्यातच एका ऋषींचा आश्रम होता. शिपाई आश्रमात गेले व ऋषींना राजाला वाचवण्याची विनंती केली.
+
+ऋषी म्हणाले, "मी यांना वाचवू शकतो पण..." शिपाई म्हणाले, "पण काय, हे महाराज आहेत. तुम्ही यांना वाचवलंत, तर महाराज तुम्हाला भरपूर धन देतील." ऋषी राजाला उद्देशून मोठ्या आवाजात म्हणाले, 'उठा.' राजा कसाबसा उठून बसला व म्हणाला, "माझा घसा कोरडा पडलाय, मला पाणी द्या. मला श्वास घ्यायला त्रास होतोय, मला हवा द्या." असे म्हणून महाराज पुन्हा जमिनीवर पडले.
+
+ऋषी म्हणाले, "तुम्हाला स्वच्छ पाणी व शुद्ध हवा पाहिजे, मी देतो. पण मला वचन द्या की हवा व पाणी तुम्ही मला परत देणार." सर्वांनी होय म्हटले. ऋषी सगळ्यांना आश्रमाच्या मागे असलेल्या फळांच्या बागेत घेऊन गेले. राजाने दीर्घ श्वास घेतला. थंडगार पाणी प्यायला. त्याला बरे वाटू लागले. त्यानंतर काही गोड फळे खाल्ली. 'धन्यवाद' असे म्हणून राजा व त्याचे शिपाई निघून जाऊ लागले. तेव्हाच ऋषी म्हणाले, "हे काय आपण दिलेले वचन विसरलात?"
+
+राजा बेफिकिरीने म्हणाला, "आम्ही दोन-चार कमंडलू पाणी प्यायलो." राजमहालात येऊन दोन-चार बादल्या पाणी घेऊन जा. "पण शुद्ध हवा," ऋषी म्हणाले. राजा गोंधळात पडला. ऋषींना शुद्ध हवा कशी द्यावी? राजा ऋषींना म्हणाला, "शुद्ध हवेच्या बदल्यात मी तुम्हाला भरपूर धन देतो." ऋषी रागावून म्हणाले, "मला तुझे धन नको, शुद्ध हवा पाहिजे." सगळ्यांनी हात जोडले व ऋषींना विचारले, "शुद्ध हवा देण्यासाठी आम्हाला काय करावे लागेल?"
+
+ऋषी म्हणाले, "आतापर्यंत तुम्ही ज्या-ज्या ठिकाणी झाडे तोडलीत त्या-त्या ठिकाणी नवीन झाडे लावा व तीन वर्षे त्यांची काळजी घ्या. झाडांची पूर्ण वाढ झाल्यानंतर मला येऊन भेटा." राजानेही तसेच केले. राज्यातील प्रजेलाही झाडे लावण्याचे आवाहन केले. ऋषींना खूप आनंद झाला.
+
+झाडे लावा, झाडे जगवा!`,
+  summary:'राजाने झाड तोडले, हवा बंद झाली, राजा बेशुद्ध झाला. ऋषींनी मदत केली आणि शुद्ध हवेसाठी झाडे लावण्यास सांगितले. पर्यावरण रक्षणाचा संदेश मिळाला.',
+  words:[
+    {mr:'राजा',en:'king'},{mr:'ऋषी',en:'sage / साधू'},
+    {mr:'वावटळ',en:'storm / whirlwind'},{mr:'आश्रम',en:'hermitage'},
+    {mr:'धन',en:'wealth'},{mr:'क्रोध',en:'anger / राग'},
+    {mr:'घसा कोरडा',en:'thirsty'},{mr:'बेशुद्ध',en:'unconscious'}
+  ],
+  questions:[
+    {q:'राजा जंगलात कशासाठी गेला होता?',en:'Why did the king go to the forest?',a:'राजा शिकारीसाठी जंगलात गेला होता.'},
+    {q:'राजाने शिपायांना झाडे तोडण्यास का सांगितले?',en:'Why did the king ask soldiers to cut trees?',a:'रात्री जंगलात राहायचे असल्याने जागा स्वच्छ करण्यासाठी राजाने झाडे तोडण्यास सांगितले.'},
+    {q:'राजाने झाडावर तलवारीचा घाव घालताच झाडातून कोणता आवाज आला?',en:'What sound came from the tree when the king struck it?',a:'झाडातून आवाज आला, "कृपया मला तोडू नका. मी सगळ्यांना हवा देतो. मला जर तोडले तर हवा बंद होईल."'},
+    {q:'ऋषींनी राजाला काय सांगितले?',en:'What did the sage tell the king?',a:'ज्या-ज्या ठिकाणी झाडे तोडलीत त्या-त्या ठिकाणी नवीन झाडे लावा व तीन वर्षे त्यांची काळजी घ्या असे ऋषींनी सांगितले.'},
+    {q:'ऋषींनी राजाला शुद्ध हवा देण्याची कोणती युक्ती सांगितली?',en:'What trick did the sage tell the king?',a:'नवीन झाडे लावा व तीन वर्षे त्यांची काळजी घ्या ही युक्ती ऋषींनी सांगितली.'}
+  ],
+  truefalse:[
+    {stmt:'राजा राजसेन आपल्या राणीबरोबर शिकारीला गेला होता.',ans:false},
+    {stmt:'राजाने झाड तोडण्यासाठी तलवार उपसली.',ans:true},
+    {stmt:'आश्रमात अनेक ऋषी होते.',ans:false},
+    {stmt:'शिपाई राजाला घेऊन महालात गेले.',ans:true}
+  ],
+  fillBlanks:[
+    {sentence:'मी आमच्या ________. एक रोपटे ________ लावीन.',ans:'बाल्कनीत, फुलाचे'},
+    {sentence:'त्याची ________ घेईन.',ans:'काळजी'},
+    {sentence:'त्याला रोज ________ घालीन.',ans:'पाणी'}
+  ],
+  mcq:[
+    {q:'राजाला कशाची आवड होती?',opts:['संगीताची','शिकारीची','चित्रकलेची','व्यायामाची'],ans:1},
+    {q:'झाड तोडल्यावर काय झाले?',opts:['पाऊस पडला','वावटळ झाली व हवा बंद झाली','झाड बोलले','राजा रडला'],ans:1},
+    {q:'ऋषींनी शुद्ध हवा देण्यासाठी काय सांगितले?',opts:['पाणी दे','धन दे','झाडे लाव','जंगल सोड'],ans:2},
+    {q:'राजाने शेवटी काय केले?',opts:['जंगल सोडले','झाडे लावली व प्रजेलाही आवाहन केले','ऋषींना धन दिले','परत गेला'],ans:1}
+  ]
+},
+{
+  id:10, title:'गणेशोत्सव', type:'गद्य', emoji:'🐘',
+  skill:'Communication',
+  gradient:'linear-gradient(135deg,#f46b45,#eea849)',
+  keyWords:'उत्सव, नैवेद्य, मूर्ती, मोदक, प्रतिमा, अनारसे, चकल्या',
+  story:`कोणतेही नवे कार्य सुरू करताना आपल्याला त्यात यश मिळावे म्हणून सर्व हिंदू भाविक गणेशाची प्रार्थना प्रथम करतात. हत्तीचे तोंड असलेल्या या प्रेमळ विघ्नहर्त्या गणपतीचा उत्सव भाद्रपद महिन्यात साजरा करतात. हा उत्सव साऱ्या भारतात साजरा होतो. विशेषत: महाराष्ट्रात हा उत्सव प्रत्येक गावात, शहरात, खेड्यापाड्यात साजरा केला जातो. हा उत्सव भाद्रपद शुक्ल चतुर्थीला सुरू होतो आणि दहा दिवसांनंतर अनंत चतुर्दशीला समाप्त होतो. घरोघरी गणेशाच्या छोट्या प्रतिमांची स्थापना करून पूजा करतात.
+
+सार्वजनिक मंडळाच्या मूर्ती बऱ्याच मोठ्या असतात. काही वेळा २०-२५ फूट उंचीच्या मूर्तीदेखील असतात. गणेश चतुर्थीला होणारे खास पक्वान्न म्हणजे गणेशाला आवडणारे मोदक. मोदक तांदळाच्या पिठापासून बनवतात. मोदकात नारळ व गुळाचे शिजवलेले सारण घालून ते उकडतात. त्याचा नैवेद्य बहुतेक घरातून पहिल्याच दिवशी केला जातो. मोदकाखेरीज लाडू, करंज्या, अनारसे, चकल्या हे फराळाचे पदार्थदेखील या उत्सवात केले जातात.
+
+भारतातल्या वेगवेगळ्या भागात गणेश चतुर्थी निरनिराळ्या पद्धतीने साजरी करतात. उत्तर प्रदेशात या दिवशी स्त्रिया उपवास करतात. दक्षिणेतही हा उत्सव लोकप्रिय आहे. कर्नाटकात त्याला 'गौरी गणेश हब्बा' म्हणतात. गौरी व गणपतीचा हा जोड सण तमिळनाडूमध्ये घरोघरी पारंपरिक पद्धतीने माजरा करतात.`,
+  summary:'गणेशोत्सव भाद्रपद महिन्यात साजरा होतो. दहा दिवस चालतो. मोदक हे गणेशाला प्रिय असलेले पक्वान्न आहे. संपूर्ण भारतात वेगवेगळ्या पद्धतीने साजरा होतो.',
+  words:[
+    {mr:'सण',en:'festival / उत्सव'},{mr:'नैवेद्य',en:'food offering to God'},
+    {mr:'विघ्नहर्ता',en:'remover of obstacles'},{mr:'प्रतिमा',en:'idol/image'},
+    {mr:'मोदक',en:'a sweet dumpling'},{mr:'फराळ',en:'festive snack food'},
+    {mr:'पद्धत',en:'method / way'},{mr:'उपवास',en:'fast / व्रत'}
+  ],
+  questions:[
+    {q:'गणेशोत्सव कोणत्या मराठी महिन्यात साजरा करतात?',en:'In which month is Ganeshotsav celebrated?',a:'गणेशोत्सव भाद्रपद महिन्यात साजरा करतात.'},
+    {q:'गणेशाच्या मूर्तीचे विसर्जन कोणत्या दिवशी करतात?',en:'On which day is Ganesha idol immersed?',a:'गणेशाच्या मूर्तीचे विसर्जन अनंत चतुर्दशीला करतात.'},
+    {q:'गणेशाला आवडणारा पदार्थ कोणता?',en:'Which food is liked by Ganesha?',a:'गणेशाला आवडणारा पदार्थ मोदक आहे.'},
+    {q:'गणेशोत्सवात कोणकोणते खाण्याचे पदार्थ केले जातात?',en:'Which food items are made in Ganeshotsav?',a:'मोदक, लाडू, करंज्या, अनारसे, चकल्या हे पदार्थ केले जातात.'}
+  ],
+  fillBlanks:[
+    {sentence:'उत्तर प्रदेशात या दिवशी स्त्रिया ________ करतात.',ans:'उपवास'},
+    {sentence:'हा उत्सव भाद्रपद ________ चतुर्थीला सुरू होतो.',ans:'शुक्ल'},
+    {sentence:'________ नारळ व गुळाचे शिजवलेले सारण घालून ते उकडतात.',ans:'मोदकात'},
+    {sentence:'रंगीत कागद व इतर सामान आणून त्या मूर्तींची ________ करतात.',ans:'सजावट'},
+    {sentence:'कर्नाटकात त्याला ________ म्हणतात.',ans:'गौरी गणेश हब्बा'}
+  ],
+  mcq:[
+    {q:'गणेशोत्सव किती दिवस चालतो?',opts:['पाच','सात','दहा','चौदा'],ans:2},
+    {q:'मोदक कशापासून बनवतात?',opts:['गव्हाच्या पिठापासून','तांदळाच्या पिठापासून','बेसनापासून','मैद्यापासून'],ans:1},
+    {q:'कर्नाटकात गणेशोत्सवाला काय म्हणतात?',opts:['विनायक चतुर्थी','गौरी गणेश हब्बा','गणेश जयंती','विघ्नहर्ता उत्सव'],ans:1},
+    {q:'गणेशोत्सव कोणत्या दिवशी सुरू होतो?',opts:['गणेश चतुर्थी','गणेश षष्ठी','गणेश नवमी','गणेश दशमी'],ans:0}
+  ]
+},
+{
+  id:11, title:'उठा, उठा चिऊताई', type:'कविता', emoji:'🐦',
+  skill:'Communication',
+  gradient:'linear-gradient(135deg,#e0c3fc,#8ec5fc)',
+  poem:[
+    'उठा, उठा चिऊताई',
+    'सारीकडे उजाडले',
+    'डोळे तरी मिटलेले',
+    'अजूनही, अजूनही!',
+    '',
+    'सोनेरी हे दूत आले',
+    'घरट्याच्या दारापाशी',
+    'डोळ्यांवर झोप कशी',
+    'अजूनही, अजूनही!',
+    '',
+    'लगबग पाखरे ही',
+    'गात-गात गोड गाणे',
+    'टिपतात बघा दाणे',
+    'चोहीकडे, चोहीकडे!',
+    '',
+    'झोपलेल्या अशा तुम्ही',
+    'आणायचे मग कोणी',
+    'बाळासाठी चारापाणी',
+    'चिमुकल्या, चिमुकल्या!',
+    '',
+    'बाळाचे मी घेता नाव',
+    'जागी झाली चिऊताई',
+    'उडोनिया दूर जाई',
+    'भूर भूर, भूर भूर!'
+  ],
+  summary:'ही कविता चिऊताई (चिमणी) बद्दल आहे. सकाळी उजाडले तरी चिऊताई झोपलेली आहे. बाळाचे नाव घेताच ती जागी होते आणि बाळासाठी चारापाणी आणायला उडून जाते.',
+  words:[
+    {mr:'चिऊताई',en:'sparrow / चिमणी'},{mr:'उजाडले',en:'dawn / सकाळ झाली'},
+    {mr:'मिटलेले',en:'closed / बंद'},{mr:'पाखरे',en:'birds / पक्षी'},
+    {mr:'चोहीकडे',en:'everywhere / सर्वत्र'},{mr:'चारापाणी',en:'food for birds / दाणे-पाणी'},
+    {mr:'चिमुकल्या',en:'tiny ones / छोट्या'},{mr:'भूर भूर',en:'sound of flying bird'}
+  ],
+  questions:[
+    {q:'घरट्याच्या दारापाशी कोण आले आहेत?',en:'Who came to the nest\'s door?',a:'सोनेरी दूत (सूर्याचे किरण) घरट्याच्या दारापाशी आले आहेत.'},
+    {q:'पाखरे काय करीत आहेत?',en:'What are the birds doing?',a:'पाखरे गात-गात गोड गाणे गात दाणे टिपत आहेत.'},
+    {q:'कोणाचे नाव घेता चिऊताई जागी झाली?',en:'Whose name woke Chiutai?',a:'बाळाचे नाव घेता चिऊताई जागी झाली.'},
+    {q:'सोनेरी दूत कशास म्हटले आहे?',en:'What is called "golden messenger"?',a:'सूर्याच्या किरणांना सोनेरी दूत म्हटले आहे.'}
+  ],
+  bhasha:[
+    {q:'वचन बदला:',vachan:[['पाखरू','पाखरे'],['चिमणी','चिमण्या'],['दाणा','दाणे'],['गाणे','गाणी']]}
+  ],
+  mcq:[
+    {q:'चिऊताई कशामुळे जागी झाली?',opts:['पाखऱ्यांमुळे','बाळाचे नाव घेतल्यामुळे','आवाजामुळे','पाण्यामुळे'],ans:1},
+    {q:'"सोनेरी दूत" म्हणजे काय?',opts:['पक्षी','सोने','सूर्याची किरणे','वारा'],ans:2},
+    {q:'चिऊताई उडून कुठे जाते?',en:'',opts:['झाडावर','दूर बाळासाठी चारापाणी आणायला','पाण्याकडे','घरट्यात'],ans:1},
+    {q:'पाखरे काय टिपतात?',opts:['पाणी','दाणे','फळे','फुले'],ans:1}
+  ]
+},
+{
+  id:12, title:'हत्तीची फजिती', type:'गद्य (कथा)', emoji:'🐘',
+  skill:'Critical thinking',
+  gradient:'linear-gradient(135deg,#89f7fe,#66a6ff)',
+  keyWords:'पाऊस, आनंद, दुष्काळ, विजय',
+  story:`एक वर्षी पावसाळ्यात पाऊस पडलाच नाही. त्यामुळे दुष्काळ पडला. सगळे तलाव आटले. प्राणी पाण्याच्या शोधात सगळीकडे भटकू लागले. एका अरण्यात एक हत्तींचा कळप होता. त्यांना आपल्यापुरेसे पाणी प्यायला आणि अंघोळ करायला मिळेना. तेव्हा तहानलेले हत्ती आपल्या कळपाच्या प्रमुखाला म्हणाले, "स्वामी, आता आपण जगायचं कसं? लहानसहान प्राण्यांना प्यायला, अंघोळ करायला पुरेसं पाणी नाही. मग आपल्यासारख्या मोठ्या आकाराच्या प्राण्यांना प्यायला, अंघोळ करायला कुठून पाणी मिळणार? कुठे जायचं ते सांगाव." हत्तींचा प्रमुख अनुभवी होता. त्याला पाण्याच्या जागा माहीत होत्या. प्रमुखाने जवळच्याच एका अरण्यातील पाण्याने भरलेला एक तलाव आपल्या कळपाला दाखवला. त्या तलावातील पाणी अगदी स्वच्छ, गोड होते.
+
+पाणी बघताच हत्तींना आनंद झाला. ते पाण्याकडे धावून पाण्यात उतरले. त्यांनी भरपूर पाणी प्यायलं. सोंडेने आपल्या अंगावर उडवलं. पाण्यात ते मनसोक्त डुंबले. मग त्या कळपाने त्या अरण्यात मुक्काम केला. रोज ते पाण्यात खेळण्यासाठी, पिण्यासाठी त्या तलावावर येऊ लागले. हत्तीचे दिवस आनंदात जाऊ लागले पण त्या तलावाकाठी राहणारे लहान लहान ससे मात्र हत्तींच्या पायाखाली चिरडून मरू लागले.
+
+हे पाहून शिलीमुक नावाचा ससा सगळ्यांना म्हणाला, "हे हत्ती आता रोजच पाणी पिण्यासाठी, अंघोळ करण्यासाठी या तलावावर येणार. कारण दुष्काळामुळे त्यांना दुसरीकडे कुठे पुरेसे पाणी नसणार तेव्हा रोजच त्यांच्या पायाखाली आमचे सगेसोयरे चिरडून मरणार. म्हणजे आपला ससा-वंशच नष्ट होईल. काय करावं बरं?"
+
+त्यावर विजय नावाचा अनुभवी, म्हातारा ससा म्हणाला, "घाबरू नका. हे संकट दूर करण्याचा माझ्याकडे एक उपाय आहे. आपल्यावरचं संकट मी दूर करीनच."
+
+तेथून निघाल्यावर जाता जाता विजय ससा विचार करू लागला, "हत्तींच्या या कळपासमोर जाऊन मी कसं बरं बोलू? कारण हत्ती महाकाय. मी एवढासा. त्यामुळे हत्ती मला सहजच चिरडतील. तेव्हा असं करावं, एखाद्या कड्यावरून चढून मग हत्तींच्या प्रमुखाशी बोलावं. म्हणजे मला भीती नाही." मग एका कड्यावर चढून विजय सशाने हत्तींच्या प्रमुखाला हाक मारली व म्हटले, "अरे, तुझ्याशी बोलायचंय मला."
+
+हत्तींच्या प्रमुखाला तर समोर कोणी दिसेना. तो 'कोण आपल्याला हाक मारतंय' असं म्हणून इकडे तिकडे पाहू लागला. तेव्हा विजय ससा म्हणाला, "अरे जरा वर बघ. मी इथे आहे."
+
+हत्तीने कड्यावर पाहिले व म्हणाला, "कोण तू? कुठून आलास?"
+
+विजय ससा ऐटीत म्हणाला, "मी ससा आहे. भगवान चंद्रदेवाने मला तुझ्याकडे पाठवले आहे."
+
+चंद्रदेवाचं नाव घेतल्याने प्रमुखाला सशाबद्दल आदर वाटला. प्रमुख म्हणाला, "भगवान चंद्रदेवाने पाठवलंय! काय काम आहे?"
+
+तेव्हा विजय ससा म्हणाला, "मी चंद्रदेवांचा दूत आहे. त्यांचा निरोप घेऊन मी तुझ्याकडे आलोय आणि दूताने काहीही निरोप सांगितला तरी त्याला मारायचे नाही अशी पद्धत आहे." चंद्रदेवांनी जसं सांगितलंय तसंच मी तुला सांगतो, "तुम्ही रोज पाणी प्यायला, अंघोळ करायला तलावावर येता तेव्हा तुमच्या पायांखाली या तलावाचे रक्षक ससे मरतात. हा तलाव माझा आहे. हे ससे माझ्या कृपाछत्राखाली आहेत. हे शशक म्हणजे ससे माझे अनुयायी असल्याने 'शशांक' या नावाने प्रसिद्ध आहे. तेव्हा या माझ्या सशांना तुमचा त्रास होता कामा नये. नाहीतर माझ्याशी गाठ आहे."
+
+चंद्रदेवाचा निरोप सशाने अगदी गंभीर होऊन सांगितला. तो ऐकल्यावर एवढा ताकदवान हत्तीप्रमुख मनोमनी घाबरला. तो म्हणाला, "हे दूता, क्षमा कर. आमच्या हातून हे नकळत घडलं. पुन्हा असं कधी होणार नाही. आम्हाला क्षमा करायला सांग चंद्रदेवांना."
+
+मग विजय ससा दरडावून म्हणाला, "जर तुम्हाला पश्चाताप झाला असेल तर आज रात्री तुम्हाला तलावात संताने कापणारे भगवान चंद्रदेव दिसतील. त्यांची क्षमा मागा. पाया पडा त्यांच्या." हत्तीप्रमुखाला ते खरं वाटलं. रात्री चंद्रबिंब पाण्यात दिसू लागल्यावर विजय सशाने हत्तीप्रमुखाला तलावातील चंद्राचे प्रतिबिंब दाखवले. पाण्याच्या लहरींमुळे चंद्राचे प्रतिबिंब थरथरत होते. हत्तीप्रमुखाला चंद्रदेवाच्या रागाची भीती वाटली. त्याने चंद्रदेवाला नमस्कार केला व तो म्हणाला, "देवा, आम्ही अजाणतेपणाने हा अपराध केला आहे म्हणून क्षमा करावी. पुन्हा आम्ही या सशांना त्रास देणार नाही." असं म्हणून हत्ती आपल्या कळपाला घेऊन त्या प्रदेशातून निघून गेला.`,
+  summary:'दुष्काळात हत्तींमुळे ससे मरत होते. विजय सशाने चंद्रदेवाच्या दूताचे नाटक केले. हत्तींनी माफी मागितली आणि तलाव सोडला. बुद्धी बळापेक्षा श्रेष्ठ असते.',
+  words:[
+    {mr:'काम',en:'work'},{mr:'पाणी',en:'water'},{mr:'तलाव',en:'pond/lake'},
+    {mr:'निरोप',en:'goodbye / message'},{mr:'अनुभव',en:'experience'}
+  ],
+  questions:[
+    {q:'तलावातील पाणी कसे होते?',en:'How was the water in the pond?',a:'तलावातील पाणी अगदी स्वच्छ आणि गोड होते.'},
+    {q:'हत्तींच्या पायी कोण चिरडून मरत पावले?',en:'Who was being crushed under elephant feet?',a:'तलावाकाठी राहणारे लहान ससे हत्तींच्या पायाखाली चिरडून मरत पावले.'},
+    {q:'म्हाताऱ्या सशाचे नाव काय होते?',en:'What was the old rabbit\'s name?',a:'म्हाताऱ्या सशाचे नाव विजय होते.'},
+    {q:'हत्तीकडे ससा कोणाचा निरोप घेऊन आला?',en:'Whose message did the rabbit bring?',a:'हत्तीकडे ससा भगवान चंद्रदेवाचा निरोप घेऊन आला.'},
+    {q:'ससे कोणत्या नावाने प्रसिद्ध आहेत?',en:'By what name are rabbits famous?',a:'ससे "शशांक" या नावाने प्रसिद्ध आहेत.'}
+  ],
+  fillBlanks:[
+    {sentence:'मी ________ दूत आहे.',ans:'चंद्रदेवांचा'},
+    {sentence:'एका अरण्यात एक ________ कळप होता.',ans:'हत्तींचा'},
+    {sentence:'पाणी बघताच हत्तींना ________ झाला.',ans:'आनंद'},
+    {sentence:'ससे माझ्या ________ आहेत.',ans:'कृपाछत्राखाली'}
+  ],
+  mcq:[
+    {q:'दुष्काळ का पडला?',opts:['झाडे तुटली','पाऊस पडला नाही','नदी आटली','तलाव फुटला'],ans:1},
+    {q:'विजय ससा कड्यावर का चढला?',opts:['दृश्य पाहायला','हत्तीशी सुरक्षित बोलायला','खेळायला','लपायला'],ans:1},
+    {q:'हत्तीप्रमुखाने शेवटी काय केले?',opts:['ससे खाल्ले','माफी मागितली व तलाव सोडला','पळाला','झोपला'],ans:1},
+    {q:'या कथेचा संदेश काय?',opts:['बळ श्रेष्ठ','बुद्धी बळापेक्षा श्रेष्ठ','पळणे उत्तम','झोपणे बरे'],ans:1}
+  ]
+},
+{
+  id:13, title:'पुणे – एक शहर', type:'गद्य', emoji:'🏙️',
+  skill:'Subject integration',
+  gradient:'linear-gradient(135deg,#9D50BB,#6E48AA)',
+  keyWords:'डेट्रोईट, आधुनिक, किल्ला, मंदिर, गुफा, आकर्षण, पर्यटक',
+  story:`सह्याद्रीच्या पर्वतरांगेत पुणे हे शहर वसलेले आहे. हे शहर म्हणजे परंपरा व आधुनिकतेचे सुंदर प्रतीक आहे. पुणे हे आधी पुणा नावाने ओळखले जायचे. पुणे हे मुंबईपासून १५० कि.मी. अंतरावर दक्षिणेस आहे. पुणे हे मुंबईनंतर महाराष्ट्रातील दुसरे सर्वांत मोठे शहर आहे. पुणे शहर हे पेशव्यांमुळे एक महत्त्वपूर्ण राजकीय केंद्र म्हणून अस्तित्वात आले. अनेक नामांकित शैक्षणिक संस्था असल्यामुळे पुण्याला पूर्वेकडील 'ऑक्सफर्ड' असे म्हणतात.
+
+अनेक उत्पादक कंपन्या विशेषकरून मोठ्या ऑटोमोबाईल कंपन्यांमुळे व त्यांच्या शहरातील विस्तारामुळे पुण्याला 'डेट्रोईट' देखील म्हणतात. पुणे हे शहर तर आहेच; पण इथली जीवनशैली आधुनिक आहे. यामुळेच हे शहर पर्यटकांचे एक आकर्षण ठरले आहे. पुण्यातील लाल देऊळ, ओशो इंटरनॅशनल कम्युन, आगाखान महल, शनिवारवाडा, पाताळेश्वर गुफा मंदिर, सिंहगड किल्ला वगैरे दर्शनीय स्थळे आहेत.
+
+लाल देऊळ – पुण्यातील मोलेदिना रोडवर स्थित, महाराष्ट्रातील सुंदर देवळांपैकी एक आहे. हे मंदिर १८६७ मध्ये इंग्रजी गोथिक शैलीत बांधलेले आहे.
+
+पाताळेश्वर गुफा मंदिर – पाताळेश्वर गुफा मंदिर आठव्या शतकातलं आहे. एका अखंड खडकात कोरीव काम केलेले आहे. पुण्यातील शिवाजीनगरच्या जंगली महाराज रोडवर हे ऐतिहासिक मंदिर आहे. हे मंदिर मोठ्या दगडी खांबावर आहे व त्याचे स्थापत्य मुंबईच्या एलिफंटा केव्हजसारखे अतिसुंदर आहे.`,
+  summary:'पुणे हे सह्याद्रीच्या कुशीत वसलेले शहर आहे. मुंबईपासून १५० कि.मी. अंतरावर आहे. शैक्षणिक संस्थांमुळे "पूर्वेचे ऑक्सफर्ड" म्हणतात. लाल देऊळ, शनिवारवाडा, सिंहगड ही दर्शनीय स्थळे आहेत.',
+  words:[
+    {mr:'खडक',en:'rock / दगड'},{mr:'देऊळ',en:'temple / मंदिर'},
+    {mr:'पर्वतरांग',en:'mountain range'},{mr:'स्थापत्य',en:'architecture'},
+    {mr:'दर्शनीय',en:'worth seeing / tourist spot'},{mr:'आधुनिक',en:'modern'}
+  ],
+  questions:[
+    {q:'पुणे हे शहर कोणत्या पर्वतरांगेत वसलेले आहे?',en:'In which mountain range is Pune situated?',a:'पुणे हे शहर सह्याद्रीच्या पर्वतरांगेत वसलेले आहे.'},
+    {q:'पुणे हे शहर मुंबईपासून किती किलोमीटर अंतरावर आहे?',en:'How far is Pune from Mumbai?',a:'पुणे हे शहर मुंबईपासून १५० किलोमीटर अंतरावर आहे.'},
+    {q:'पुण्याला "पूर्वेकडील ऑक्सफर्ड" असे का म्हणतात?',en:'Why is Pune called "Oxford of the East"?',a:'अनेक नामांकित शैक्षणिक संस्था असल्यामुळे पुण्याला पूर्वेकडील ऑक्सफर्ड असे म्हणतात.'},
+    {q:'पुण्यातील दर्शनीय स्थळे कोणती?',en:'Which are the tourist places in Pune?',a:'लाल देऊळ, ओशो इंटरनॅशनल कम्युन, आगाखान महल, शनिवारवाडा, पाताळेश्वर गुफा मंदिर, सिंहगड किल्ला ही पुण्यातील दर्शनीय स्थळे आहेत.'}
+  ],
+  fillBlanks:[
+    {sentence:'पुणे हे शहर परंपरा व ________ चे सुंदर प्रतीक आहे.',ans:'आधुनिकतेचे'},
+    {sentence:'लाल देऊळ पुण्यातील ________ रोडवर स्थित आहे.',ans:'मोलेदिना'},
+    {sentence:'पाताळेश्वर मंदिर मोठ्या ________ खांबावर आहे.',ans:'दगडी'}
+  ],
+  mcq:[
+    {q:'पुण्याला "डेट्रोईट" का म्हणतात?',opts:['शैक्षणिक संस्थांमुळे','ऑटोमोबाईल कंपन्यांमुळे','मंदिरांमुळे','किल्ल्यांमुळे'],ans:1},
+    {q:'पुणे मुंबईपासून किती अंतरावर आहे?',opts:['१०० कि.मी.','१५० कि.मी.','२०० कि.मी.','२५० कि.मी.'],ans:1},
+    {q:'लाल देऊळ कोणत्या शैलीत बांधले आहे?',opts:['मराठा शैली','मुघल शैली','इंग्रजी गोथिक शैली','रोमन शैली'],ans:2},
+    {q:'पाताळेश्वर गुफा मंदिर कोणत्या शतकातील आहे?',opts:['सहाव्या','सातव्या','आठव्या','नवव्या'],ans:2}
+  ]
+},
+{
+  id:14, title:'मला वाटते....', type:'कविता', emoji:'💭',
+  skill:'Creative writing',
+  gradient:'linear-gradient(135deg,#f953c6,#b91d73)',
+  poem:[
+    'वाटे मज की पोपट होऊ',
+    'हिरवा हिरवा गार गार',
+    'रानामधुनी फिरून खावी',
+    'फळे गोड ती फार ।।१।।',
+    '',
+    'वाटे मजला होऊ सुंदर',
+    'निळा निळा मोर',
+    'नाचावे फुलवून पिसारा',
+    'छान छान झोकदार ।।२।।',
+    '',
+    'मला वाटते होऊन जावे',
+    'फुलपाखरू छान छान',
+    'फुलां-फुलांवरील मध चाखावा',
+    'गाऊनिया गान ।।३।।',
+    '',
+    'की होऊनी कोकीळ जावे',
+    'दूर कुठे उपवनी',
+    'झाडावरती बसून गावी',
+    'गोड गोड गाणी ।।४।।'
+  ],
+  summary:'ही कविता कवीच्या स्वप्नांची आहे. कवीला पोपट, मोर, फुलपाखरू, कोकीळ व्हायचे आहे. निसर्गात मुक्तपणे जगण्याची इच्छा व्यक्त केली आहे.',
+  words:[
+    {mr:'पोपट',en:'parrot / शुक'},{mr:'फिरणे',en:'to roam / भटकणे'},
+    {mr:'फूल',en:'flower / पुष्प'},{mr:'झाड',en:'tree / वृक्ष'},
+    {mr:'मोर',en:'peacock'},{mr:'पिसारा',en:'feathers (peacock)'},
+    {mr:'फुलपाखरू',en:'butterfly'},{mr:'कोकीळ',en:'cuckoo bird'},
+    {mr:'उपवन',en:'garden / बाग'},{mr:'मध',en:'honey / nectar'}
+  ],
+  questions:[
+    {q:'कवीला पोपट होऊन काय करावेसे वाटते?',en:'What does the poet want to do as a parrot?',a:'कवीला पोपट होऊन रानामधून फिरून गोड फळे खावीशी वाटतात.'},
+    {q:'फुलपाखरू होऊन कवीला काय करावेसे वाटते?',en:'What does the poet want to do as a butterfly?',a:'फुलपाखरू होऊन फुलां-फुलांवरील मध चाखावा आणि गाणे गावे असे कवीला वाटते.'},
+    {q:'कवीला काय काय व्हावेसे वाटते?',en:'What does the poet want to become?',a:'कवीला पोपट, मोर, फुलपाखरू आणि कोकीळ व्हावेसे वाटते.'},
+    {q:'कवीला झाडावर बसून कोणासारखे गावेसे वाटते?',en:'Like whom does the poet want to sing sitting on a tree?',a:'कवीला झाडावर बसून कोकिळासारखे गोड गोड गाणी गावेसे वाटते.'}
+  ],
+  bhasha:[
+    {q:'वचन बदला:',vachan:[['फळ','फळे'],['पिसारा','पिसारे'],['फुलपाखरू','फुलपाखरे'],['गाणे','गाणी']]}
+  ],
+  mcq:[
+    {q:'कवीला कोणता पक्षी व्हायचे आहे? (पहिल्या कडव्यात)',opts:['मोर','कोकीळ','पोपट','चिमणी'],ans:2},
+    {q:'मोर काय फुलवतो?',opts:['पंख','पिसारा','शेपूट','रंग'],ans:1},
+    {q:'कोकीळ कुठे बसून गाते?',opts:['जमिनीवर','पाण्यात','झाडावर','छतावर'],ans:2},
+    {q:'या कवितेचा विषय काय आहे?',opts:['युद्ध','निसर्गप्रेम व स्वप्ने','दुःख','कष्ट'],ans:1}
+  ]
+}
+];
+
+// ══════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════
+const ST = {
+  stars:   +localStorage.getItem('sw3_stars')  || 0,
+  streak:  +localStorage.getItem('sw3_streak') || 0,
+  prog:    JSON.parse(localStorage.getItem('sw3_prog')   || '{}'),
+  quizzes: +localStorage.getItem('sw3_quizzes') || 0,
+  fills:   +localStorage.getItem('sw3_fills')   || 0,
+  hearts:  +localStorage.getItem('sw3_hearts')  || 5,
+  dailyDone: localStorage.getItem('sw3_daily_date') === new Date().toDateString(),
+  currentCh: null,
+  quizSel:   null,
+  quizQs: [], quizIdx: 0, quizScore: 0, quizAnswered: false, quizHearts: 5,
+};
+function save() {
+  localStorage.setItem('sw3_stars',   ST.stars);
+  localStorage.setItem('sw3_streak',  ST.streak);
+  localStorage.setItem('sw3_prog',    JSON.stringify(ST.prog));
+  localStorage.setItem('sw3_quizzes', ST.quizzes);
+  localStorage.setItem('sw3_fills',   ST.fills);
+  localStorage.setItem('sw3_hearts',  ST.hearts);
+}
+
+// ══════════════════════════════════════════════════
+//  BOOT
+// ══════════════════════════════════════════════════
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('fade-out');
+    setTimeout(() => {
+      document.getElementById('loader').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      document.getElementById('lesson-view').style.display = 'none';
+      boot();
+    }, 600);
+  }, 2000);
+});
+
+function boot() {
+  updateHdr();
+  buildHomeChPath();
+  buildLessonsChPath();
+  buildQuizChGrid();
+  buildGrammar();
+  updateDailyCard();
+  // restore hearts daily
+  const today = new Date().toDateString();
+  if (localStorage.getItem('sw3_heart_date') !== today) {
+    ST.hearts = 5; save();
+    localStorage.setItem('sw3_heart_date', today);
+  }
+}
+
+// ══════════════════════════════════════════════════
+//  HEADER + XP
+// ══════════════════════════════════════════════════
+function updateHdr() {
+  document.getElementById('hdr-stars').textContent  = ST.stars;
+  document.getElementById('hdr-streak').textContent = ST.streak;
+  document.getElementById('hdr-hearts').textContent = ST.hearts;
+  document.getElementById('sb-streak').textContent  = ST.streak;
+  document.getElementById('prog-xp').textContent    = ST.stars;
+
+  const msgs = [
+    ['आजचे शिकणे सुरू करा!', 'मराठी वाचन करा, तारे मिळवा. ⭐'],
+    ['शाब्बास! मस्त जात आहे!', 'आणखी एक पाठ शिक! 📚'],
+    ['वाह! तू खूप छान करतोस!', `${ST.stars} तारे मिळवले आहेस! 🌟`],
+    ['अप्रतिम! तू सप्तरंग आहेस!', 'जगातील सर्वोत्तम विद्यार्थी! 🏆'],
+  ];
+  const mi = Math.min(Math.floor(ST.stars / 30), msgs.length - 1);
+  document.getElementById('sb-msg').innerHTML = `${msgs[mi][0]}<br><span style="font-size:.82rem;opacity:.85">${msgs[mi][1]}</span>`;
+
+  const pmsg = ['अजून शिका! 🌟', 'मस्त! आणखी सराव कर! 💪', 'शाब्बास! खूप चांगले! 🎉', 'अप्रतिम! तू हुशार आहेस! 🏆'];
+  document.getElementById('prog-msg').textContent = pmsg[Math.min(Math.floor(ST.stars / 25), pmsg.length - 1)];
+  const done = CHAPTERS.filter(c => (ST.prog[c.id] || 0) >= 100).length;
+  document.getElementById('prog-sub').textContent = `${done}/14 पाठ पूर्ण • ${ST.quizzes} प्रश्नमंजुषा`;
+
+  // xp bar (0–100 XP daily goal sim)
+  const xpPct = Math.min((ST.stars % 100), 100);
+  document.getElementById('xp-bar-fill').style.width = xpPct + '%';
+  document.getElementById('xp-label').textContent = `${ST.stars % 100} / 100 XP`;
+
+  // stats
+  const doneHalf = CHAPTERS.filter(c => (ST.prog[c.id] || 0) >= 50).length;
+  document.getElementById('qs-lessons').textContent  = `${doneHalf}/14`;
+  document.getElementById('qs-quizzes').textContent  = ST.quizzes;
+  document.getElementById('qs-fills').textContent    = ST.fills;
+}
+
+// ══════════════════════════════════════════════════
+//  PANEL SWITCHING
+// ══════════════════════════════════════════════════
+function showPanel(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  document.querySelectorAll('.bnav-item').forEach(b => b.classList.remove('active'));
+  const tabs = ['home', 'lessons', 'quiz', 'grammar', 'progress'];
+  document.querySelectorAll('.bnav-item')[tabs.indexOf(name)]?.classList.add('active');
+  if (name === 'progress') { buildBadges(); buildChProgList(); }
+  updateHdr();
+}
+
+// ══════════════════════════════════════════════════
+//  CHAPTER PATH BUILDER
+// ══════════════════════════════════════════════════
+const SECTION_COLORS = [
+  { bg:'#E3F2FD', border:'#90CAF9', icon_bg:'#42A5F5' },
+  { bg:'#F3E5F5', border:'#CE93D8', icon_bg:'#AB47BC' },
+  { bg:'#E8F5E9', border:'#A5D6A7', icon_bg:'#66BB6A' },
+  { bg:'#FFF3E0', border:'#FFCC80', icon_bg:'#FFA726' },
+  { bg:'#FCE4EC', border:'#F48FB1', icon_bg:'#EC407A' },
+  { bg:'#E0F2F1', border:'#80CBC4', icon_bg:'#26A69A' },
+  { bg:'#FFF8E1', border:'#FFE082', icon_bg:'#FFCA28' },
+];
+
+function buildChPath(containerId) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  CHAPTERS.forEach((ch, i) => {
+    const prog = ST.prog[ch.id] || 0;
+    const isDone = prog >= 100;
+    const col = SECTION_COLORS[i % SECTION_COLORS.length];
+    const locked = false; // all unlocked for Swarup
+
+    const section = document.createElement('div');
+    section.className = 'path-section';
+    section.style.borderColor = col.border;
+
+    section.innerHTML = `
+      <div class="path-section-hdr" style="background:${col.bg};">
+        <div class="psh-badge" style="background:${col.icon_bg};">${ch.emoji}</div>
+        <div class="psh-info">
+          <div class="psh-type">${ch.type === 'कविता' ? '🎵 कविता' : '📖 ' + ch.type}</div>
+          <div class="psh-title">${ch.title}</div>
+        </div>
+        ${isDone ? '<div style="margin-left:auto;background:#E8F5E9;border:2px solid #66BB6A;border-radius:20px;padding:3px 10px;font-size:.72rem;font-weight:800;color:#2E7D32">✓ पूर्ण</div>' : ''}
+      </div>
+      <div class="path-section-body">
+        <button class="lesson-btn ${isDone ? 'done' : 'unlocked'}" onclick="openLesson(${ch.id})">
+          <div class="lesson-btn-inner">
+            <div class="lbi-icon" style="background:${col.bg};">${ch.emoji}</div>
+            <div class="lbi-info">
+              <div class="lbi-num">पाठ ${ch.id} • ${ch.skill}</div>
+              <div class="lbi-title">${ch.title}</div>
+              <div class="lbi-type">${ch.type}</div>
+            </div>
+            <div class="lbi-prog">
+              <div class="prog-track"><div class="prog-fill" style="width:${prog}%"></div></div>
+              <div class="prog-pct">${prog}%</div>
+            </div>
+          </div>
+        </button>
+      </div>`;
+    el.appendChild(section);
+  });
+}
+
+function buildHomeChPath()    { buildChPath('home-ch-path'); }
+function buildLessonsChPath() { buildChPath('lessons-ch-path'); }
+
+// ══════════════════════════════════════════════════
+//  LESSON VIEW
+// ══════════════════════════════════════════════════
+function openLesson(id) {
+  const ch = CHAPTERS.find(c => c.id === id);
+  ST.currentCh = ch;
+  document.getElementById('lv-title').textContent = ch.title;
+  document.getElementById('lv-sub').textContent   = `${ch.type} • पाठ ${ch.id} • ${ch.skill}`;
+  document.getElementById('lv-xp-pill').textContent = (ST.prog[ch.id] || 0) >= 100 ? '✅ पूर्ण' : '+10 ⭐';
+
+  // Reset tabs
+  document.querySelectorAll('.lv-tab').forEach((t, i) => t.classList.toggle('active', i === 0));
+  ['content','words','questions','practice'].forEach(s => {
+    document.getElementById('lv-' + s).style.display = s === 'content' ? '' : 'none';
+  });
+
+  renderContent(ch);
+  renderWords(ch);
+  renderQuestions(ch);
+  renderPractice(ch);
+
+  document.getElementById('lesson-view').style.display = 'block';
+  document.getElementById('lesson-view').scrollTop = 0;
+
+  // Mark 30%
+  if (!(ST.prog[ch.id] >= 30)) {
+    ST.prog[ch.id] = 30; save(); refreshChPaths();
+  }
+}
+
+function closeLV() {
+  document.getElementById('lesson-view').style.display = 'none';
+  refreshChPaths(); updateHdr();
+}
+
+function switchLT(name, btn) {
+  document.querySelectorAll('.lv-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  ['content','words','questions','practice'].forEach(s => {
+    document.getElementById('lv-' + s).style.display = s === name ? '' : 'none';
+  });
+  const ch = ST.currentCh;
+  if (name === 'words'     && !(ST.prog[ch.id] >= 60)) { ST.prog[ch.id] = 60;  save(); }
+  if (name === 'questions' && !(ST.prog[ch.id] >= 80)) { ST.prog[ch.id] = 80;  save(); }
+  if (name === 'practice'  && !(ST.prog[ch.id] >= 80)) { ST.prog[ch.id] = 80;  save(); }
+}
+
+function refreshChPaths() {
+  buildHomeChPath(); buildLessonsChPath();
+}
+
+// ── Render Content ──
+function renderContent(ch) {
+  const el = document.getElementById('lv-content');
+  let html = '';
+
+  if (ch.poem) {
+    html += `<div class="poem-card"><div class="pc-title">🎵 ${ch.title}</div><div class="poem-text">`;
+    let stanza = [];
+    ch.poem.forEach(line => {
+      if (line === '') {
+        if (stanza.length) {
+          html += `<div class="poem-stanza">${stanza.map(l => `<span class="poem-line">${l}</span>`).join('')}</div>`;
+          stanza = [];
+        }
+      } else stanza.push(line);
+    });
+    if (stanza.length) html += `<div class="poem-stanza">${stanza.map(l => `<span class="poem-line">${l}</span>`).join('')}</div>`;
+    if (ch.poet) html += `<div class="pc-poet">${ch.poet}</div>`;
+    html += `</div></div>`;
+  }
+
+  if (ch.story) {
+    html += `<div class="story-card">`;
+    if (ch.keyWords) html += `<div class="sc-kw">🔑 ${ch.keyWords}</div>`;
+    html += `<div class="sc-title">📖 ${ch.title}</div><div class="story-text">`;
+    ch.story.split('\n\n').forEach(p => { if (p.trim()) html += `<p>${p.trim()}</p>`; });
+    html += `</div></div>`;
+  }
+
+  html += `<div class="summary-card">
+    <div class="sum-title"><span>💡</span>थोडक्यात सारांश</div>
+    <div class="sum-text">${ch.summary}</div>
+  </div>`;
+
+  html += `<button class="done-btn" onclick="markDone()">
+    <span>✅</span> पाठ पूर्ण केला! &nbsp; <span style="opacity:.8;font-size:.85rem">+10 ⭐</span>
+  </button>`;
+
+  el.innerHTML = html;
+}
+
+// ── Render Words ──
+function renderWords(ch) {
+  const el = document.getElementById('lv-words');
+  let html = `<div class="sec-title" style="margin-bottom:12px"><span>📚</span>शब्दार्थ</div><div class="word-grid">`;
+  ch.words.forEach((w, i) => {
+    const parts = w.en.split('/');
+    html += `<div class="word-chip">
+      <div class="wc-top">
+        <div class="wc-mr">${w.mr}</div>
+        <div class="wc-num">${i + 1}</div>
+      </div>
+      <div class="wc-en">${parts[0].trim()}${parts[1] ? ' · ' + parts[1].trim() : ''}</div>
+    </div>`;
+  });
+  html += `</div>`;
+  el.innerHTML = html;
+}
+
+// ── Render Questions ──
+function renderQuestions(ch) {
+  const el = document.getElementById('lv-questions');
+  let html = '';
+
+  // Main Q&A
+  html += `<div class="qa-section-label"><span>❓</span>प्र. १ · प्रश्नांची उत्तरे लिहा</div>`;
+  ch.questions.forEach((q, i) => {
+    const labels = ['क', 'ख', 'ग', 'घ', 'ड', 'च'];
+    html += `<div class="q-card">
+      <div class="qc-num">${labels[i] || (i+1)}</div>
+      <div class="qc-text">${q.q} ${q.en ? `<span class="qc-en">(${q.en})</span>` : ''}</div>
+      <button class="reveal-btn" onclick="toggleAns(this)"><span>👁</span> उत्तर पाहा</button>
+      <div class="ans-box">✅ ${q.a}</div>
+    </div>`;
+  });
+
+  // Brief answer
+  if (ch.brief) {
+    html += `<div class="qa-section-label"><span>📝</span>प्र. २ · थोडक्यात उत्तर</div>
+    <div class="q-card">
+      <div class="qc-text">${ch.brief}</div>
+      <button class="reveal-btn" onclick="toggleAns(this)"><span>👁</span> उत्तर पाहा</button>
+      <div class="ans-box">✅ ${ch.briefAnswer || ''}</div>
+    </div>`;
+  }
+
+  // True/False
+  if (ch.truefalse) {
+    html += `<div class="qa-section-label"><span>✔️</span>बरोबर / चूक</div>`;
+    ch.truefalse.forEach((tf, i) => {
+      html += `<div class="tf-item" id="tf-${ch.id}-${i}">
+        <div class="tf-text">${['क','ख','ग','घ'][i]}) ${tf.stmt}</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="checkTF(this,true,${tf.ans},'tf-${ch.id}-${i}')">✓</button>
+          <button class="tf-btn" onclick="checkTF(this,false,${tf.ans},'tf-${ch.id}-${i}')">✗</button>
+        </div>
+      </div>`;
+    });
+  }
+
+  // Names
+  if (ch.names) {
+    html += `<div class="qa-section-label"><span>✍️</span>प्र. ३ · नावे लिहा</div>`;
+    ch.names.forEach((n, i) => {
+      html += `<div class="q-card">
+        <div class="qc-text">${['क','ख','ग','घ'][i]}) ${n.q}</div>
+        <button class="reveal-btn" onclick="toggleAns(this)"><span>👁</span> उत्तर पाहा</button>
+        <div class="ans-box">✅ ${n.a}</div>
+      </div>`;
+    });
+  }
+
+  // Guru-Shishya Match
+  if (ch.matchGuru) {
+    html += `<div class="qa-section-label"><span>🔗</span>गुरू-शिष्य जोड्या</div>
+    <div class="gr-card">
+      <div class="gr-card-hdr">🙏 जोड्या जुळवा</div>
+      <table class="gr-table">
+        <tr><th>शिष्य</th><th>गुरू</th></tr>
+        ${ch.matchGuru.map(m => `<tr><td class="gr-hl">${m.shishya}</td><td>${m.guru}</td></tr>`).join('')}
+      </table>
+    </div>`;
+  }
+
+  // MCQ
+  if (ch.mcq) {
+    html += `<div class="qa-section-label"><span>🎯</span>बहुपर्यायी प्रश्न</div>`;
+    ch.mcq.forEach((q, qi) => {
+      const letters = ['अ','ब','क','ड'];
+      html += `<div class="q-card" id="lmcq-${ch.id}-${qi}">
+        <div class="qc-num">${qi + 1}</div>
+        <div class="qc-text">${q.q}</div>
+        <div class="mcq-opts">
+          ${q.opts.map((o, oi) => `<button class="mcq-btn" onclick="checkLMCQ(this,${oi},${q.ans},'lmcq-${ch.id}-${qi}')">
+            <span class="mcq-letter">${letters[oi]}</span>${o}
+          </button>`).join('')}
+        </div>
+      </div>`;
+    });
+  }
+
+  html += `<button class="done-btn" onclick="markDone()"><span>✅</span> पाठ पूर्ण केला!</button>`;
+  el.innerHTML = html;
+}
+
+// ── Render Practice ──
+function renderPractice(ch) {
+  const el = document.getElementById('lv-practice');
+  let html = '';
+
+  if (ch.fillBlanks && ch.fillBlanks.length) {
+    html += `<div class="qa-section-label"><span>✏️</span>रिकाम्या जागा भरा</div>`;
+    ch.fillBlanks.forEach((f, i) => {
+      const disp = f.sentence.replace('________',
+        `<span class="fill-blank-marker">________</span>`);
+      html += `<div class="fill-item">
+        <div class="fill-sentence">${disp}</div>
+        <input class="fill-input" id="fi-${ch.id}-${i}" type="text" placeholder="उत्तर लिहा..."
+          onkeydown="if(event.key==='Enter')checkFillInLesson(${i},'${f.ans.replace(/'/g,"\\'")}',${ch.id})">
+        <div class="fill-feedback" id="ff-${ch.id}-${i}"></div>
+        <button class="fill-check-btn" onclick="checkFillInLesson(${i},'${f.ans.replace(/'/g,"\\'")}',${ch.id})">तपासा ✓</button>
+      </div>`;
+    });
+  }
+
+  if (ch.bhasha && ch.bhasha.length) {
+    html += `<div class="qa-section-label"><span>📝</span>भाषा-ज्ञान</div>`;
+    ch.bhasha.forEach(b => {
+      html += `<div class="gr-card"><div class="gr-card-hdr">${b.q}</div>`;
+      if (b.pairs) {
+        html += `<table class="gr-table"><tr><th>शब्द</th><th>विरुद्धार्थी</th></tr>
+          ${b.pairs.map(p => `<tr><td class="gr-hl">${p[0]}</td><td>${p[1]}</td></tr>`).join('')}
+        </table>`;
+      }
+      if (b.gender) {
+        html += `<table class="gr-table"><tr><th>पुल्लिंग</th><th>स्त्रीलिंग</th></tr>
+          ${b.gender.map(p => `<tr><td class="gr-hl">${p[0]}</td><td>${p[1]}</td></tr>`).join('')}
+        </table>`;
+      }
+      if (b.vachan) {
+        html += `<table class="gr-table"><tr><th>एकवचन</th><th>अनेकवचन</th></tr>
+          ${b.vachan.map(p => `<tr><td class="gr-hl">${p[0]}</td><td>${p[1]}</td></tr>`).join('')}
+        </table>`;
+      }
+      if (b.shuddha) {
+        html += `<table class="gr-table"><tr><th>अशुद्ध</th><th>✅ शुद्ध</th></tr>
+          ${b.shuddha.map(p => `<tr><td style="color:#B71C1C">${p[0]}</td><td class="gr-hl">${p[1]}</td></tr>`).join('')}
+        </table>`;
+      }
+      if (b.opposites) {
+        html += `<table class="gr-table"><tr><th>शब्द</th><th>विरुद्धार्थी</th></tr>
+          ${b.opposites.map(p => `<tr><td class="gr-hl">${p[0]}</td><td>${p[1]}</td></tr>`).join('')}
+        </table>`;
+      }
+      if (b.synonyms) {
+        html += `<table class="gr-table"><tr><th>शब्द</th><th>समानार्थी</th></tr>
+          ${b.synonyms.map(p => `<tr><td class="gr-hl">${p[0]}</td><td>${p[1]}</td></tr>`).join('')}
+        </table>`;
+      }
+      html += `</div>`;
+    });
+  }
+
+  if (!ch.fillBlanks?.length && !ch.bhasha?.length) {
+    html = `<div style="text-align:center;padding:40px 20px;color:var(--text-3)">
+      <div style="font-size:3rem;margin-bottom:10px">📚</div>
+      <div style="font-family:var(--font-display);font-weight:700">या पाठात सराव प्रश्न नाहीत</div>
+      <div style="font-size:.85rem;margin-top:6px">प्रश्न टॅबमधून अभ्यास करा!</div>
+    </div>`;
+  }
+
+  html += `<button class="done-btn" style="margin-top:20px" onclick="markDone()"><span>✅</span> पाठ पूर्ण केला!</button>`;
+  el.innerHTML = html;
+}
+
+// ── Q&A Helpers ──
+function toggleAns(btn) {
+  const box = btn.nextElementSibling;
+  const show = box.style.display !== 'block';
+  box.style.display = show ? 'block' : 'none';
+  btn.classList.toggle('shown', show);
+  btn.innerHTML = show ? '<span>🙈</span> लपवा' : '<span>👁</span> उत्तर पाहा';
+}
+
+function checkTF(btn, chosen, correct, id) {
+  const row = document.getElementById(id);
+  row.querySelectorAll('.tf-btn').forEach(b => b.disabled = true);
+  btn.classList.add(chosen === correct ? 'correct' : 'wrong');
+  if (chosen === correct) { addStars(1); showToast('✅ बरोबर! +1 ⭐'); }
+  else showToast('❌ चुकले!');
+}
+
+function checkLMCQ(btn, chosen, correct, cardId) {
+  const card = document.getElementById(cardId);
+  card.querySelectorAll('.mcq-btn').forEach(b => b.disabled = true);
+  btn.classList.add(chosen === correct ? 'correct' : 'wrong');
+  if (chosen === correct) {
+    addStars(2); celebrate(); showToast('🎉 बरोबर! +2 ⭐');
+  } else {
+    card.querySelectorAll('.mcq-btn')[correct].classList.add('correct');
+    showToast('😊 चुकले! उत्तर पाहा');
+  }
+}
+
+function checkFillInLesson(i, ans, chId) {
+  const input = document.getElementById(`fi-${chId}-${i}`);
+  const fb    = document.getElementById(`ff-${chId}-${i}`);
+  const val   = input.value.trim();
+  if (!val) { showToast('✏️ उत्तर लिहा!'); return; }
+  fb.style.display = 'block';
+  const ok = val === ans || val.toLowerCase() === ans.toLowerCase();
+  fb.className = 'fill-feedback ' + (ok ? 'ok' : 'no');
+  fb.textContent = ok ? `✅ बरोबर! ${ans}` : `❌ बरोबर उत्तर: ${ans}`;
+  input.style.borderColor = ok ? 'var(--brand)' : 'var(--red)';
+  if (ok) { addStars(1); celebrate(); }
+}
+
+function markDone() {
+  const ch = ST.currentCh;
+  if ((ST.prog[ch.id] || 0) < 100) {
+    ST.prog[ch.id] = 100;
+    addStars(10); ST.streak++;
+    save(); refreshChPaths(); updateHdr();
+    celebrate();
+    showToast('🏆 पाठ पूर्ण! +10 ⭐');
+    setTimeout(closeLV, 2000);
+  } else {
+    showToast('✅ हा पाठ आधीच पूर्ण आहे!');
+  }
+}
+
+// ══════════════════════════════════════════════════
+//  QUIZ
+// ══════════════════════════════════════════════════
+function buildQuizChGrid() {
+  const el = document.getElementById('quiz-ch-grid'); el.innerHTML = '';
+  CHAPTERS.forEach(ch => {
+    const btn = document.createElement('button');
+    btn.className = 'qcb'; btn.dataset.id = ch.id;
+    btn.innerHTML = `<div class="qcb-icon">${ch.emoji}</div><div class="qcb-name">${ch.title}</div>`;
+    btn.onclick = () => {
+      document.querySelectorAll('.qcb').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected'); ST.quizSel = ch.id;
+    };
+    el.appendChild(btn);
+  });
+}
+
+function startQuiz() {
+  if (!ST.quizSel) { showToast('📖 कृपया पाठ निवडा!'); return; }
+  const ch = CHAPTERS.find(c => c.id === ST.quizSel);
+  const qs = [...ch.mcq.map(q => ({ text: q.q, opts: q.opts, ans: q.ans }))];
+  // Add 3 from text questions
+  ch.questions.slice(0, 3).forEach(q => {
+    const correct = q.a.length > 50 ? q.a.substring(0, 50) + '...' : q.a;
+    const wrongs = ['हे बरोबर नाही.', 'हे चुकीचे आहे.', 'असे नाही.'];
+    const opts = [correct, ...wrongs].sort(() => Math.random() - .5);
+    qs.push({ text: q.q, opts, ans: opts.indexOf(correct) });
+  });
+  ST.quizQs = qs.sort(() => Math.random() - .5).slice(0, Math.min(10, qs.length));
+  ST.quizIdx = 0; ST.quizScore = 0; ST.quizAnswered = false;
+  ST.quizHearts = 5;
+
+  document.getElementById('quiz-setup').style.display  = 'none';
+  document.getElementById('quiz-arena').style.display  = 'block';
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('qa-hearts').textContent = ST.quizHearts;
+  document.getElementById('ans-feedback-bar').style.display = 'none';
+  renderQ();
+}
+
+function renderQ() {
+  const q = ST.quizQs[ST.quizIdx];
+  ST.quizAnswered = false;
+  document.getElementById('ans-feedback-bar').style.display = 'none';
+  const pct = (ST.quizIdx / ST.quizQs.length) * 100;
+  document.getElementById('qa-prog-fill').style.width = pct + '%';
+  document.getElementById('qa-text').textContent = q.text;
+  const letters = ['অ','আ','ই','ঈ'].length ? ['अ','ब','क','ड'] : ['A','B','C','D'];
+  const optsEl = document.getElementById('qa-opts');
+  optsEl.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'qa-opt';
+    btn.innerHTML = `<span class="qa-letter">${['अ','ब','क','ड'][i]}</span>${o}`;
+    btn.onclick = () => handleQAns(btn, i, q.ans, q.opts[q.ans]);
+    optsEl.appendChild(btn);
+  });
+}
+
+function handleQAns(btn, chosen, correct, correctText) {
+  if (ST.quizAnswered) return;
+  ST.quizAnswered = true;
+  document.querySelectorAll('.qa-opt').forEach(b => b.disabled = true);
+
+  const bar = document.getElementById('ans-feedback-bar');
+  const icon = document.getElementById('afb-icon');
+  const title = document.getElementById('afb-title');
+  const ansEl = document.getElementById('afb-ans');
+  const nextBtn = document.getElementById('afb-next');
+
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    bar.className = 'ans-feedback-bar correct-bar';
+    icon.textContent = '🎉';
+    title.className = 'afb-title c';
+    title.textContent = 'शाब्बास!';
+    ansEl.textContent = '';
+    ST.quizScore++; addStars(3); celebrate();
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.qa-opt')[correct].classList.add('correct');
+    bar.className = 'ans-feedback-bar wrong-bar';
+    icon.textContent = '💔';
+    title.className = 'afb-title w';
+    title.textContent = 'चुकले!';
+    ansEl.textContent = 'बरोबर: ' + correctText;
+    ST.quizHearts = Math.max(0, ST.quizHearts - 1);
+    document.getElementById('qa-hearts').textContent = ST.quizHearts;
+  }
+  bar.style.display = 'block';
+  nextBtn.textContent = ST.quizIdx >= ST.quizQs.length - 1 ? 'निकाल पाहा →' : 'पुढे →';
+}
+
+function nextQ() {
+  document.getElementById('ans-feedback-bar').style.display = 'none';
+  ST.quizIdx++;
+  if (ST.quizIdx >= ST.quizQs.length || ST.quizHearts <= 0) {
+    showQuizResult();
+  } else {
+    renderQ();
+  }
+}
+
+function showQuizResult() {
+  document.getElementById('quiz-arena').style.display  = 'none';
+  document.getElementById('quiz-result').style.display = 'block';
+  document.getElementById('ans-feedback-bar').style.display = 'none';
+  const tot = ST.quizQs.length, sc = ST.quizScore;
+  const pct = Math.round(sc / tot * 100);
+  ST.quizzes++; save(); updateHdr();
+  document.getElementById('qr-score').textContent = `${sc}/${tot}`;
+  const data = pct >= 90 ? ['🏆','अप्रतिम!','तू खूप हुशार आहेस! उत्कृष्ट काम! 🌟']
+    : pct >= 70 ? ['🌟','छान!','आणखी सराव केलास तर आणखी चांगले होशील! 💪']
+    : pct >= 50 ? ['👍','ठीक आहे!','काळजी करू नकोस — पुन्हा सराव कर! 📚']
+    :             ['💪','पुन्हा प्रयत्न!','पाठ पुन्हा वाचून सराव कर! 🎯'];
+  document.getElementById('qr-trophy').textContent = data[0];
+  document.getElementById('qr-title').textContent  = data[1];
+  document.getElementById('qr-msg').textContent    = data[2];
+  if (pct >= 80) celebrate();
+  // Animate score ring border
+  const ring = document.querySelector('.qr-score-ring');
+  if (pct >= 90) ring.style.borderColor = 'var(--brand)';
+  else if (pct >= 70) ring.style.borderColor = 'var(--saffron)';
+  else ring.style.borderColor = 'var(--red)';
+}
+
+function resetQuiz() {
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('quiz-arena').style.display  = 'none';
+  document.getElementById('quiz-setup').style.display  = 'block';
+  document.getElementById('ans-feedback-bar').style.display = 'none';
+  document.querySelectorAll('.qcb').forEach(b => b.classList.remove('selected'));
+  ST.quizSel = null;
+}
+
+// ══════════════════════════════════════════════════
+//  GRAMMAR PANEL
+// ══════════════════════════════════════════════════
+function buildGrammar() {
+  const el = document.getElementById('grammar-content');
+  const tables = [
+    { title:'📅 काळ (Tense)', rows:[['वर्तमानकाळ','तो जातो.','He goes (now)'],['भूतकाळ','तो गेला.','He went (past)'],['भविष्यकाळ','तो जाईल.','He will go (future)']], heads:['काळ','उदाहरण','English'] },
+    { title:'⚡ विरुद्धार्थी शब्द', rows:[['लक्ष','दुर्लक्ष','attention ↔ negligence'],['आळस','उत्साह','laziness ↔ enthusiasm'],['आला','गेला','came ↔ went'],['नियमित','अनियमित','regular ↔ irregular'],['घाई','सावकाश','hurry ↔ slow'],['दिवस','रात्र','day ↔ night'],['आनंद','दुःख','joy ↔ sorrow'],['मोठे','लहान','big ↔ small']], heads:['शब्द','विरुद्ध','English'] },
+    { title:'🔗 समानार्थी शब्द', rows:[['भूमी','जमीन, माती','land'],['आनंद','हर्ष, सुख','happiness'],['डोळा','नयन, नेत्र','eye'],['आकाश','नभ, गगन','sky'],['सूर्य','रवि, भास्कर','sun'],['माता','आई, जननी','mother']], heads:['शब्द','समानार्थी','English'] },
+    { title:'🔢 वचन बदला', rows:[['झेंडा','झेंडे'],['पाखरू','पाखरे'],['फूल','फुले'],['मूर्ती','मूर्त्या'],['गाणे','गाणी'],['झाड','झाडे']], heads:['एकवचन','अनेकवचन'] },
+    { title:'👫 लिंग बदला', rows:[['हत्ती','हत्तीण'],['कवी','कवयित्री'],['म्हातारा','म्हातारी'],['मित्र','मैत्रीण'],['मुलगा','मुलगी']], heads:['पुल्लिंग','स्त्रीलिंग'] },
+    { title:'💬 क्रियापद (Verb)', rows:[['राजेश घरात आला.','आला'],['ती पाण्यात उतरली.','उतरली'],['पाखरे गाणे गातात.','गातात'],['मुले खेळतात.','खेळतात']], heads:['वाक्य','क्रियापद'] },
+  ];
+
+  el.innerHTML = tables.map(t => `
+    <div class="gr-card">
+      <div class="gr-card-hdr">${t.title}</div>
+      <table class="gr-table">
+        <tr>${t.heads.map(h => `<th>${h}</th>`).join('')}</tr>
+        ${t.rows.map(r => `<tr>${r.map((c,i) => i===0 ? `<td class="gr-hl">${c}</td>` : `<td>${c}</td>`).join('')}</tr>`).join('')}
+      </table>
+    </div>`).join('') +
+
+  `<div class="gr-card">
+    <div class="gr-card-hdr">💬 म्हणी (Proverbs)</div>
+    <table class="gr-table">
+      <tr><th>म्हण</th><th>अर्थ</th></tr>
+      <tr><td class="gr-hl">उद्योगाचे घर भरे, आळसाचे घर रिते.</td><td>Hard work fills; laziness empties.</td></tr>
+      <tr><td class="gr-hl">आला क्षण गेला क्षण.</td><td>Time once gone never returns.</td></tr>
+      <tr><td class="gr-hl">जो पेरेल तो खाईल.</td><td>You reap what you sow.</td></tr>
+      <tr><td class="gr-hl">झाडे लावा, झाडे जगवा!</td><td>Plant trees, save trees!</td></tr>
+    </table>
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════
+//  PROGRESS & BADGES
+// ══════════════════════════════════════════════════
+const BADGES = [
+  { icon:'🌱', name:'पहिला पाठ',   bg:'#E8F5E9', earned:()=>Object.values(ST.prog).some(v=>v>=30) },
+  { icon:'⭐', name:'५ तारे',       bg:'#FFF3E0', earned:()=>ST.stars>=5 },
+  { icon:'🎯', name:'पहिली प्रश्नमंजुषा', bg:'#E3F2FD', earned:()=>ST.quizzes>=1 },
+  { icon:'🔥', name:'स्ट्रीक',       bg:'#FFF3E0', earned:()=>ST.streak>=3 },
+  { icon:'📚', name:'५ पाठ',        bg:'#F3E5F5', earned:()=>Object.values(ST.prog).filter(v=>v>=50).length>=5 },
+  { icon:'💫', name:'५० तारे',      bg:'#FCE4EC', earned:()=>ST.stars>=50 },
+  { icon:'🏅', name:'१० पाठ',       bg:'#E0F2F1', earned:()=>Object.values(ST.prog).filter(v=>v>=80).length>=10 },
+  { icon:'🌈', name:'सप्तरंग',      bg:'#EDE7F6', earned:()=>Object.values(ST.prog).filter(v=>v>=100).length>=7 },
+  { icon:'🏆', name:'१०० तारे',     bg:'#FFF8E1', earned:()=>ST.stars>=100 },
+];
+
+function buildBadges() {
+  const el = document.getElementById('badge-grid'); el.innerHTML = '';
+  BADGES.forEach(b => {
+    const e = b.earned();
+    el.innerHTML += `<div class="badge-item">
+      <div class="badge-icon ${e ? 'earned' : 'locked'}" style="background:${e ? b.bg : ''}">
+        ${b.icon}
+      </div>
+      <div class="badge-name ${e ? '' : 'locked'}">${b.name}</div>
+    </div>`;
+  });
+}
+
+function buildChProgList() {
+  const el = document.getElementById('ch-prog-list'); el.innerHTML = '';
+  CHAPTERS.forEach(ch => {
+    const p = ST.prog[ch.id] || 0;
+    el.innerHTML += `<div class="ch-prog-item" onclick="openLesson(${ch.id})">
+      <div class="cpi-icon">${ch.emoji}</div>
+      <div class="cpi-info">
+        <h4>${ch.title}</h4>
+        <div class="cpi-bar"><div class="cpi-fill" style="width:${p}%"></div></div>
+      </div>
+      <div class="cpi-pct">${p}%</div>
+    </div>`;
+  });
+}
+
+// ══════════════════════════════════════════════════
+//  DAILY CHALLENGE
+// ══════════════════════════════════════════════════
+const DAILY = [
+  {emoji:'⏰',title:'आला क्षण गेला क्षण',q:'या कवितेचा मुख्य संदेश काय आहे?',a:'वेळ फार मौल्यवान आहे. एकदा गेलेला वेळ परत येत नाही. आळस सोडून मेहनत करावी.'},
+  {emoji:'🧠',title:'चातुर्य',q:'धनाढ्याने मुलांना चकवले — का?',a:'मुलांनी डोके लढवून खजिना शोधावा, हुशारीने काम करावे यासाठी.'},
+  {emoji:'🇮🇳',title:'झेंडा अमुचा',q:'तिरंग्यातील तीन रंग कोणते?',a:'भगवा, पांढरा आणि हिरवा.'},
+  {emoji:'🙏',title:'गुरुपौर्णिमा',q:'"गुरू" शब्दाचा अर्थ काय?',a:'"गु" म्हणजे अंधार आणि "रु" म्हणजे दूर करणारा — अंधारातून प्रकाशाकडे नेणारा.'},
+  {emoji:'🌧️',title:'सरीवर सरी',q:'पोरे कशाने दंग झाली?',a:'इंद्रधनुष्याच्या रंगांनी मनात दंग झाली.'},
+  {emoji:'🤝',title:'मित्राची मदत',q:'मोहनला काय कळून चुकले?',a:'दुसऱ्यांची मदत केल्याने आपला फायदाच होतो.'},
+  {emoji:'💝',title:'आईची शिकवण',q:'आईने अजयला काय शिकवले?',a:'काम केल्याशिवाय कोणाचे प्रेम मिळत नाही. हात खरखरीत झाले तरी काम केलेच पाहिजे.'},
+  {emoji:'🌴',title:'कोकण भूमी',q:'कोकण भूमीत कोणती फळे मिळतात?',a:'आंबे, नारळ, सुपारी आणि फणस.'},
+  {emoji:'👑',title:'राजा आणि शुद्ध हवा',q:'ऋषींनी राजाला काय सांगितले?',a:'जेथे झाडे तोडलीत तेथे नवीन झाडे लावा आणि तीन वर्षे काळजी घ्या.'},
+  {emoji:'🐘',title:'गणेशोत्सव',q:'गणेशाचा उत्सव किती दिवस चालतो?',a:'दहा दिवस — भाद्रपद शुक्ल चतुर्थी ते अनंत चतुर्दशी.'},
+  {emoji:'🐦',title:'उठा उठा चिऊताई',q:'चिऊताई जागी का झाली?',a:'बाळाचे नाव घेताच ती जागी झाली.'},
+  {emoji:'🐘',title:'हत्तीची फजिती',q:'विजय सशाने हत्तीला कसे हरवले?',a:'चंद्रदेवाच्या दूताचे नाटक करून तलावातील चंद्राचे प्रतिबिंब दाखवले.'},
+  {emoji:'🏙️',title:'पुणे – एक शहर',q:'पुण्याला "पूर्वेचे ऑक्सफर्ड" का म्हणतात?',a:'अनेक नामांकित शैक्षणिक संस्था असल्यामुळे.'},
+  {emoji:'💭',title:'मला वाटते',q:'कवीला कोकिळासारखे काय करायचे आहे?',a:'झाडावर बसून गोड गोड गाणी गायची आहेत.'},
+];
+
+function updateDailyCard() {
+  const d = DAILY[new Date().getDay() % DAILY.length];
+  document.getElementById('dc-emoji').textContent = d.emoji;
+  document.getElementById('dc-title').textContent = d.title;
+}
+
+function openDailyChallenge() {
+  const d = DAILY[new Date().getDay() % DAILY.length];
+  const done = ST.dailyDone;
+  document.getElementById('daily-modal-body').innerHTML = `
+    <div class="dc-modal-q">
+      <div class="dcm-ch">📖 ${d.title}</div>
+      <div class="dcm-q">${d.q}</div>
+    </div>
+    ${done
+      ? `<div class="dc-ans-box" style="display:block">✅ ${d.a} <div style="margin-top:8px;font-size:.78rem;color:#888">आजचे आव्हान पूर्ण झाले आहे!</div></div>`
+      : `<button class="dc-reveal-btn" id="dc-reveal-btn" onclick="revealDaily()">💡 उत्तर पाहा (+5 ⭐)</button>
+         <div class="dc-ans-box" id="dc-ans-box">✅ ${d.a}</div>`
+    }`;
+  openModal('daily-modal');
+}
+
+function revealDaily() {
+  document.getElementById('dc-ans-box').style.display = 'block';
+  document.getElementById('dc-reveal-btn').style.display = 'none';
+  ST.dailyDone = true;
+  localStorage.setItem('sw3_daily_date', new Date().toDateString());
+  addStars(5); celebrate(); showToast('🎉 आजचे आव्हान पूर्ण! +5 ⭐');
+}
+
+// ══════════════════════════════════════════════════
+//  RAJYAGEET
+// ══════════════════════════════════════════════════
+const RAJYAGEET = [
+  'जय जय महाराष्ट्र माझा, गर्जा महाराष्ट्र माझा',
+  'जय जय महाराष्ट्र माझा, गर्जा महाराष्ट्र माझा ।।धृ।।',
+  '',
+  'भीती न आम्हा तुझी मुळी ही गडगडणाऱ्या नभा',
+  'अस्मानीच्या सुलतानीला जबाब देती जिभा',
+  'सह्याद्रीचा सिंह गर्जतो शिव शंभू राजा',
+  'दरी दरीतून नाद गुंजला महाराष्ट्र माझा',
+  'जय जय महाराष्ट्र माझा, गर्जा महाराष्ट्र माझा ।।१।।',
+  '',
+  'काळ्या छातीवर कोरली, अभिमानाची लेणी',
+  'पोलादी मनगटे खेळती, खेळ जीवघेणी',
+  'दारिद्र्यांच्या उन्हात शिजला',
+  'निढळाच्या घामाने भिजला',
+  'देश गौरवासाठी झिजला',
+  'दिल्लीचेही तख्त राखितो, महाराष्ट्र माझा',
+  'जय जय महाराष्ट्र माझा, गर्जा महाराष्ट्र माझा ।।२।।',
+];
+
+function openRajyageet() {
+  const el = document.getElementById('rjm-poem');
+  el.innerHTML = RAJYAGEET.map(l => l === '' ? '<br>' :
+    `<span class="rjm-line${l.includes('जय जय') ? ' bold' : ''}">${l}</span>`
+  ).join('');
+  openModal('rajyageet-modal');
+}
+
+// ══════════════════════════════════════════════════
+//  DICTIONARY
+// ══════════════════════════════════════════════════
+const ALL_WORDS = [];
+CHAPTERS.forEach(ch => ch.words.forEach(w =>
+  ALL_WORDS.push({ word: w.mr, meaning: w.en, chapter: ch.title, chId: ch.id })
+));
+const DICT = [...new Map(ALL_WORDS.map(w => [w.word, w])).values()];
+
+function openDict() { openModal('dict-modal'); renderDictResults(''); }
+
+function renderDictResults(q) {
+  const results = q ? DICT.filter(w =>
+    w.word.includes(q) || w.meaning.toLowerCase().includes(q.toLowerCase())
+  ) : DICT;
+  const el = document.getElementById('dict-results');
+  if (!results.length) {
+    el.innerHTML = `<div style="text-align:center;padding:30px;color:var(--text-3)">😔 शब्द सापडला नाही</div>`;
+    return;
+  }
+  el.innerHTML = results.map(w => `
+    <div class="dict-word-item">
+      <div class="dwi-mr">${w.word}</div>
+      <div class="dwi-en">${w.meaning}</div>
+      <div class="dwi-ch">📖 पाठ ${w.chId}: ${w.chapter}</div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════════════
+//  FILL PRACTICE MODAL
+// ══════════════════════════════════════════════════
+const ALL_FILL = [];
+CHAPTERS.forEach(ch => { if (ch.fillBlanks) ch.fillBlanks.forEach(f => ALL_FILL.push({ ...f, ch: ch.title })); });
+
+let fillSet = [], fillIdx = 0, fillSc = 0, fillAnswered = false;
+
+function openFillPractice() {
+  fillSet = [...ALL_FILL].sort(() => Math.random() - .5).slice(0, 10);
+  fillIdx = 0; fillSc = 0; fillAnswered = false;
+  openModal('fill-modal');
+  renderFillModal();
+}
+
+function renderFillModal() {
+  const el = document.getElementById('fill-modal-body');
+  if (fillIdx >= fillSet.length) {
+    const pct = Math.round(fillSc / fillSet.length * 100);
+    el.innerHTML = `<div style="text-align:center;padding:24px 0">
+      <div style="font-size:4rem;margin-bottom:10px">${pct>=80?'🏆':pct>=60?'🌟':'📚'}</div>
+      <div style="font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--text)">${fillSc}/${fillSet.length}</div>
+      <div style="font-size:.95rem;color:var(--text-2);margin:8px 0 20px;font-family:var(--font-body)">${pct>=80?'अप्रतिम!':pct>=60?'छान!':'आणखी सराव कर!'}</div>
+      <button onclick="openFillPractice()" style="padding:13px 28px;background:var(--brand);border:none;border-radius:var(--radius);font-family:var(--font-body);font-size:.95rem;font-weight:800;color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--brand-dark)">🔄 पुन्हा खेळा</button>
+    </div>`;
+    if (pct >= 70) { addStars(5); celebrate(); }
+    return;
+  }
+  const f = fillSet[fillIdx];
+  const disp = f.sentence.replace('________',
+    `<span class="fill-blank-marker">________</span>`);
+  fillAnswered = false;
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-family:var(--font-display);font-size:.82rem;font-weight:700;color:var(--text-2)">
+      <span>${fillIdx + 1} / ${fillSet.length}</span>
+      <span style="color:var(--brand-dark)">⭐ ${fillSc}</span>
+    </div>
+    <div class="fill-prog-bar"><div class="fill-prog-fill" style="width:${fillIdx/fillSet.length*100}%"></div></div>
+    <div class="fill-q-card">
+      <div class="fqc-lbl">✏️ रिकाम्या जागा भरा</div>
+      <div class="fqc-sentence">${disp}</div>
+      <div class="fqc-hint">💡 पाठ: ${f.ch}</div>
+    </div>
+    <input class="fill-modal-input" id="fill-m-input" type="text" placeholder="येथे उत्तर लिहा..."
+      onkeydown="if(event.key==='Enter')checkFillModal('${f.ans.replace(/'/g,"\\'")}')">
+    <div class="fill-modal-fb" id="fill-m-fb"></div>
+    <button class="fill-modal-btn" id="fill-m-btn" onclick="checkFillModal('${f.ans.replace(/'/g,"\\'")}')">तपासा ✓</button>`;
+  setTimeout(() => document.getElementById('fill-m-input')?.focus(), 80);
+}
+
+function checkFillModal(ans) {
+  const input = document.getElementById('fill-m-input');
+  const fb    = document.getElementById('fill-m-fb');
+  const btn   = document.getElementById('fill-m-btn');
+  if (fillAnswered) { fillIdx++; ST.fills++; save(); fillAnswered = false; renderFillModal(); return; }
+  const val = input.value.trim();
+  if (!val) { showToast('✏️ उत्तर लिहा!'); return; }
+  fillAnswered = true;
+  fb.style.display = 'block';
+  const ok = val === ans || val.toLowerCase() === ans.toLowerCase();
+  fb.className = 'fill-modal-fb ' + (ok ? 'ok' : 'no');
+  fb.textContent = ok ? `✅ बरोबर! ${ans}` : `❌ बरोबर उत्तर: ${ans}`;
+  input.style.borderColor = ok ? 'var(--brand)' : 'var(--red)';
+  if (ok) { fillSc++; addStars(1); celebrate(); }
+  btn.textContent = 'पुढचा प्रश्न →';
+}
+
+// ══════════════════════════════════════════════════
+//  MODAL HELPERS
+// ══════════════════════════════════════════════════
+function openModal(id) {
+  document.getElementById(id).classList.add('show');
+  document.getElementById(id).style.display = '';
+}
+function closeModal(id) {
+  const el = document.getElementById(id);
+  el.classList.remove('show');
+  setTimeout(() => { el.style.display = 'none'; el.style.display = ''; }, 300);
+}
+
+// ══════════════════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════════════════
+function addStars(n) {
+  ST.stars += n; save(); updateHdr();
+  // Floating XP popup
+  const popup = document.createElement('div');
+  popup.className = 'xp-popup';
+  popup.textContent = `+${n} ⭐`;
+  popup.style.cssText = `left:${Math.random()*60+20}%;top:${Math.random()*30+30}%`;
+  document.body.appendChild(popup);
+  setTimeout(() => popup.remove(), 1200);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function celebrate() {
+  const wrap = document.getElementById('confetti-wrap');
+  const cols = ['#58CC02','#FFD900','#FF9600','#1CB0F6','#FF4B4B','#CE82FF','#FF9FF3'];
+  const shapes = ['50%','2px','4px'];
+  for (let i = 0; i < 45; i++) {
+    const el = document.createElement('div');
+    el.className = 'conf';
+    const size = 6 + Math.random() * 10;
+    el.style.cssText = `
+      left:${Math.random()*100}%;
+      background:${cols[Math.floor(Math.random()*cols.length)]};
+      width:${size}px; height:${size * (Math.random() > .5 ? 1 : 2.5)}px;
+      border-radius:${shapes[Math.floor(Math.random()*shapes.length)]};
+      animation-duration:${1.5 + Math.random()*2}s;
+      animation-delay:${Math.random()*.6}s;
+      transform:rotate(${Math.random()*360}deg);
+    `;
+    wrap.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+}
+
+// Keyboard
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeLV();
+    ['dict-modal','fill-modal','daily-modal','rajyageet-modal'].forEach(closeModal);
+    document.getElementById('ans-feedback-bar').style.display = 'none';
+  }
+});
+
+// Motivational messages every 5 min
+const MOTIV = ['स्वरूप, तू खूप छान करतोस! 🌟','शाब्बास! मेहनत कधी वाया जात नाही! 💪','वाचन म्हणजे ज्ञान! 🌈','आणखी एक पाठ करूया! 📚','आला क्षण — शिकण्याचा! ⏰'];
+setInterval(() => showToast(MOTIV[Math.floor(Math.random()*MOTIV.length)]), 5*60*1000);
+
+console.log('🌈 सप्तरंग World-Class App — Swarup Vikas Malwade');
+
+</script>
+</body>
+</html>
